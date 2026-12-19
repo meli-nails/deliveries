@@ -373,20 +373,89 @@
     if(error){dbError(error,'No se pudo guardar el pedido. Revisá los datos e intentá nuevamente.');return;}
     closeModal();notify('Pedido creado correctamente.');await refreshAll();changeView('orders');
   }
+  function productImagePathFromUrl(url) {
+    if(!url) return null;
+    try {
+      const marker='/storage/v1/object/public/product-images/';
+      const pathname=new URL(url).pathname;
+      const index=pathname.indexOf(marker);
+      if(index<0) return null;
+      const path=decodeURIComponent(pathname.slice(index+marker.length));
+      return path.startsWith(state.company.id+'/')?path:null;
+    } catch { return null; }
+  }
+  async function uploadProductImage(file) {
+    const allowed=['image/jpeg','image/png','image/webp','image/avif'];
+    if(!allowed.includes(file.type)) throw new Error('Formato no válido. Usá JPG, PNG, WEBP o AVIF.');
+    if(file.size>5*1024*1024) throw new Error('La imagen supera el límite de 5 MB.');
+    const extension=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif' })[file.type];
+    const id=window.crypto?.randomUUID?.()||('img-'+Date.now()+'-'+Math.random().toString(36).slice(2));
+    const path=state.company.id+'/'+id+'.'+extension;
+    const {error}=await state.db.storage.from('product-images').upload(path,file,{contentType:file.type,cacheControl:'31536000',upsert:false});
+    if(error) throw error;
+    const {data}=state.db.storage.from('product-images').getPublicUrl(path);
+    return {url:data.publicUrl,path};
+  }
   function modalProduct(product=null) {
     openModal(product?'Editar producto':'Nuevo producto',`
-      <form id="productForm"><div class="form-grid">
-        <label>Nombre<input name="name" required minlength="2" maxlength="140" value="${escapeHtml(product?.name||'')}" placeholder="Ej. Hamburguesa completa"></label>
-        <label>Categoría<input name="category" value="${escapeHtml(product?.category||'')}" placeholder="Hamburguesas, bebidas..."></label>
-        <label>Precio (ARS)<input name="price" type="number" min="0" step="0.01" required value="${Number(product?.price||0)}"></label>
-        <label>Imagen del producto (URL)<input name="image_url" type="url" value="${escapeHtml(product?.image_url||'')}" placeholder="https://..."></label>
-        <label class="full">Descripción<textarea name="description" rows="2">${escapeHtml(product?.description||'')}</textarea></label>
-        <label class="full"><span><input name="is_available" type="checkbox" ${product?.is_available!==false?'checked':''}> Disponible para pedidos</span></label>
-      </div><div class="form-actions"><button type="button" class="btn quiet" data-close-modal>Cancelar</button><button class="btn primary">Guardar producto</button></div></form>`);
-    $('#productForm').addEventListener('submit',async e=>{
-      e.preventDefault();const fd=new FormData(e.currentTarget),payload={company_id:state.company.id,name:fd.get('name').trim(),category:fd.get('category').trim()||null,price:Number(fd.get('price')),image_url:fd.get('image_url').trim()||null,description:fd.get('description').trim()||null,is_available:fd.get('is_available')==='on',updated_at:new Date().toISOString()};
-      const q=product?state.db.from('products').update(payload).eq('id',product.id).eq('company_id',state.company.id):state.db.from('products').insert(payload);
-      const {error}=await q;if(error){dbError(error);return;}closeModal();notify('Producto guardado.');await refreshAll();
+      <form id="productForm">
+        <div class="form-grid">
+          <label>Nombre<input name="name" required minlength="2" maxlength="140" value="${escapeHtml(product?.name||'')}" placeholder="Ej. Hamburguesa completa"></label>
+          <label>Categoría<input name="category" value="${escapeHtml(product?.category||'')}" placeholder="Hamburguesas, bebidas..."></label>
+          <label>Precio (ARS)<input name="price" type="number" min="0" step="0.01" required value="${Number(product?.price||0)}"></label>
+          <div class="full image-upload-field">
+            <label for="productImageFile">Foto del producto</label>
+            <input id="productImageFile" name="image_file" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
+            <small>Elegí una imagen de tu celular o computadora. Máximo 5 MB.</small>
+            <div class="product-image-preview-wrap">
+              <img id="productImagePreview" class="product-image-preview ${product?.image_url?'':'hidden'}" src="${escapeHtml(product?.image_url||'')}" alt="Vista previa del producto">
+              <div id="productImagePlaceholder" class="product-image-preview-placeholder ${product?.image_url?'hidden':''}">La foto aparecerá acá</div>
+            </div>
+            <button type="button" id="removeProductImage" class="btn quiet small ${product?.image_url?'':'hidden'}">Quitar imagen</button>
+          </div>
+          <label class="full">Descripción<textarea name="description" rows="2">${escapeHtml(product?.description||'')}</textarea></label>
+          <label class="full"><span><input name="is_available" type="checkbox" ${product?.is_available!==false?'checked':''}> Disponible para pedidos</span></label>
+        </div>
+        <div class="form-actions"><button type="button" class="btn quiet" data-close-modal>Cancelar</button><button class="btn primary" type="submit">Guardar producto</button></div>
+      </form>`);
+    const form=$('#productForm'),fileInput=$('#productImageFile'),preview=$('#productImagePreview'),placeholder=$('#productImagePlaceholder'),removeButton=$('#removeProductImage');
+    let removeExistingImage=false;
+    fileInput.addEventListener('change',()=>{
+      const file=fileInput.files?.[0];
+      if(!file) return;
+      if(!['image/jpeg','image/png','image/webp','image/avif'].includes(file.type)){fileInput.value='';notify('Formato no válido. Usá JPG, PNG, WEBP o AVIF.',true);return;}
+      if(file.size>5*1024*1024){fileInput.value='';notify('La imagen supera el límite de 5 MB.',true);return;}
+      removeExistingImage=false;
+      const reader=new FileReader();
+      reader.onload=()=>{preview.src=reader.result;preview.classList.remove('hidden');placeholder.classList.add('hidden');removeButton.classList.remove('hidden');};
+      reader.readAsDataURL(file);
+    });
+    removeButton.addEventListener('click',()=>{
+      fileInput.value='';removeExistingImage=true;preview.removeAttribute('src');preview.classList.add('hidden');placeholder.classList.remove('hidden');removeButton.classList.add('hidden');
+    });
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      if(form.dataset.busy==='true') return;
+      const fd=new FormData(form),file=fileInput.files?.[0]||null;
+      setFormBusy(form,true,file?'Subiendo imagen...':'Guardando...');
+      let uploaded=null;
+      try {
+        if(file) uploaded=await uploadProductImage(file);
+        const payload={company_id:state.company.id,name:String(fd.get('name')||'').trim(),category:String(fd.get('category')||'').trim()||null,price:Number(fd.get('price')),image_url:uploaded?.url||(removeExistingImage?null:(product?.image_url||null)),description:String(fd.get('description')||'').trim()||null,is_available:fd.get('is_available')==='on',updated_at:new Date().toISOString()};
+        const q=product?state.db.from('products').update(payload).eq('id',product.id).eq('company_id',state.company.id):state.db.from('products').insert(payload);
+        const {error}=await q;
+        if(error){if(uploaded)await state.db.storage.from('product-images').remove([uploaded.path]);throw error;}
+        const oldPath=productImagePathFromUrl(product?.image_url);
+        if(oldPath&&(uploaded||removeExistingImage)) {
+          const {error:removeError}=await state.db.storage.from('product-images').remove([oldPath]);
+          if(removeError) console.warn('No se pudo eliminar la imagen anterior:',removeError);
+        }
+        closeModal();notify('Producto guardado.');await refreshAll();
+      } catch(error) {
+        if(uploaded) await state.db.storage.from('product-images').remove([uploaded.path]);
+        dbError(error,'No se pudo guardar el producto ni subir su imagen.');
+        setFormBusy(form,false);
+      }
     });
   }
   function modalDriver(driver=null) {
