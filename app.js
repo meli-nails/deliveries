@@ -339,7 +339,7 @@
       const link=url.toString();
       openModal('Enlace para recibir pedidos',`
         <div class="public-link-result">
-          <div class="success-mark">✓</div>
+          <div class="success-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></div>
           <h3>Tu enlace está listo</h3>
           <p>Compartilo con tus clientes por WhatsApp. El enlace puede reutilizarse para recibir nuevos pedidos. Si generás otro, el anterior dejará de funcionar.</p>
           <label>Enlace público<input id="publicOrderLinkValue" type="url" readonly value="${escapeHtml(link)}"></label>
