@@ -216,14 +216,6 @@
 .dashboard-panel .status-pill.assigned,.dashboard-panel .status-pill.picked_up,.dashboard-panel .status-pill.on_the_way{background:#ddecff;color:#075da9}
 .dashboard-panel .status-pill.delivered{background:#d9f7e7;color:#087b49}
 .dashboard-panel .status-pill.failed,.dashboard-panel .status-pill.cancelled{background:#ffe1e7;color:#a9314b}
-.dashboard-quick-access{margin:0 0 15px;padding:15px 16px 16px;border-radius:20px;background:linear-gradient(120deg,#cceaff,#e4f5ff);box-shadow:0 8px 22px #00172e1c}
-.quick-access-heading{display:flex;align-items:center;gap:9px;margin-bottom:12px;color:#0d4f8b}
-.quick-access-heading>span{font-size:23px;font-weight:900;line-height:1}
-.quick-access-heading h3{margin:0;color:#102d4e;font:800 14px "Manrope",sans-serif}
-.quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.quick-action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:100px;padding:12px 7px;border:1px solid #e5f2fc;border-radius:16px;background:#f9fcff;color:#124c83;text-align:center;font-size:10px;font-weight:700;line-height:1.25;box-shadow:0 5px 13px #0c47701a}
-.quick-action:active{transform:translateY(1px)}
-.quick-icon{display:grid;place-items:center;width:31px;height:31px;color:#0876c9;font-size:26px;font-weight:800}
 .dashboard-extra-grid{margin-top:4px}
 @media(max-width:1100px){.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){
@@ -275,13 +267,7 @@
   .recent-order-info small{font-size:8px}
   .dashboard-panel .status-pill{padding:5px 7px;font-size:8px}
   .recent-order .recent-price{font-size:9px}
-  .dashboard-quick-access{margin-bottom:12px;padding:13px 11px 12px;border-radius:19px}
-  .quick-access-heading{gap:8px;margin-bottom:10px}
-  .quick-access-heading h3{font-size:13px}
-  .quick-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  .quick-action{min-height:94px;padding:10px 4px 8px;border-radius:14px;font-size:8px;gap:6px}
-  .quick-icon{width:27px;height:27px;font-size:22px}
-  .dashboard-extra-grid{display:none}
+              .dashboard-extra-grid{display:none}
   .mobile-bottom-nav{position:fixed;z-index:1180;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:9px 8px calc(8px + env(safe-area-inset-bottom));background:#fff;border:1px solid #e7eef6;border-radius:21px 21px 0 0;box-shadow:0 -7px 25px #00172d1f}
   .mobile-nav-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;margin:0;padding:3px 2px 7px;border:0;border-radius:0;background:transparent!important;box-shadow:none!important;color:#60728e;font-size:9px;font-weight:600;text-align:center}
   .mobile-nav-item svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -308,4 +294,16 @@
 @media(max-width:720px){
   .mobile-alerts>svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .mobile-nav-item.active>span{color:inherit}
+}
+
+/* Mobile navigation: keep all section names readable on narrow screens. */
+@media(max-width:720px){
+  .mobile-nav-item{padding-left:1px;padding-right:1px;gap:5px}
+  .mobile-nav-item>span{
+    width:auto!important;max-width:100%;font-size:10px;line-height:1.15;
+    white-space:normal;overflow:visible;text-overflow:clip;text-align:center;
+    overflow-wrap:anywhere
+  }
+  .mobile-nav-item svg{flex:none}
+  .main-content{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 }
