@@ -444,7 +444,7 @@
         const payload={company_id:state.company.id,name:String(fd.get('name')||'').trim(),category:String(fd.get('category')||'').trim()||null,price:Number(fd.get('price')),image_url:uploaded?.url||(removeExistingImage?null:(product?.image_url||null)),description:String(fd.get('description')||'').trim()||null,is_available:fd.get('is_available')==='on',updated_at:new Date().toISOString()};
         const q=product?state.db.from('products').update(payload).eq('id',product.id).eq('company_id',state.company.id):state.db.from('products').insert(payload);
         const {error}=await q;
-        if(error){if(uploaded)await state.db.storage.from('product-images').remove([uploaded.path]);throw error;}
+        if(error) throw error;
         const oldPath=productImagePathFromUrl(product?.image_url);
         if(oldPath&&(uploaded||removeExistingImage)) {
           const {error:removeError}=await state.db.storage.from('product-images').remove([oldPath]);
