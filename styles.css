@@ -122,35 +122,15 @@
 .sidebar{z-index:1200}
 .mobile-backdrop.open{z-index:1190}
 .topbar{position:relative;z-index:1100}
-/* Neutral map styling: no saturated road colors or default blue pins */
-.leaflet-tile-pane{
-  filter:grayscale(1) saturate(0) contrast(1.04);
-}
-.leaflet-control-zoom a{
-  background:#0d2040!important;
-  color:#dcecff!important;
-  border-color:#35516f!important;
-}
-.leaflet-control-attribution{
-  background:rgba(7,21,43,.82)!important;
-  color:#a9bfd3!important;
-}
-.leaflet-control-attribution a{color:#81C9FA!important}
-.leaflet-popup-content-wrapper,.leaflet-popup-tip{
-  background:#0d2040;
-  color:#f1f8ff;
-  border:1px solid #35516f;
-}
-.leaflet-bar{border:1px solid #35516f!important}
-
-/* Light basemap presentation across admin and public maps */
-.leaflet-container{background:#f1f5f9!important}
-.leaflet-tile-pane{filter:none!important}
-.leaflet-control-zoom a{background:#fff!important;color:#1e293b!important;border-color:#cbd5e1!important}
-.leaflet-control-attribution{background:rgba(255,255,255,.88)!important;color:#475569!important}
-.leaflet-control-attribution a{color:#1465BB!important}
-.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff!important;color:#1e293b!important;border-color:#cbd5e1!important}
-.leaflet-bar{border-color:#cbd5e1!important}
+/* Mapa claro a color: conserva calles, parques y zonas verdes del mapa base Voyager. */
+.leaflet-container{background:#e8efe8!important}
+.leaflet-tile-pane{filter:none!important;opacity:1!important}
+.leaflet-control-zoom a{background:#fff!important;color:#17324f!important;border-color:#d5e0e9!important}
+.leaflet-control-attribution{background:rgba(255,255,255,.94)!important;color:#52677c!important}
+.leaflet-control-attribution a{color:#075fae!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff!important;color:#17324f!important;border:1px solid #d5e0e9!important}
+.leaflet-bar{border-color:#d5e0e9!important}
+.leaflet-popup-content{font-family:var(--font);font-size:11px;line-height:1.5}
 
 
 /* Dashboard visual refresh: blue delivery identity, bright operational cards */
