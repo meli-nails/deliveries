@@ -1,36 +1,47 @@
-# Delibery — plataforma de gestión de delivery
+# Delibery — sistema de gestión de delivery
 
-Nueva base del producto SaaS para restaurantes. El repositorio se reconstruye desde cero en la rama **main**; el historial Git anterior permanece disponible para recuperar los archivos eliminados.
+Aplicación web para restaurantes, con panel de operaciones y experiencia móvil para repartidores. El código se trabaja sobre la rama **main**.
 
-## Estado actual
+## Proyecto Supabase
+- Proyecto: `Delibery`
+- Project ref: `obekufkflzexkijwxwgx`
+- Región: `sa-east-1` (São Paulo)
+- La URL y la clave publishable están en `supabase-config.js`. La clave publishable puede estar en el cliente; nunca guardar una `service_role` o secret key en este repositorio.
 
-Esta primera entrega es un prototipo frontend navegable y adaptable a móvil. Incluye vistas iniciales para:
-- Resumen operativo y pedidos.
-- Repartidores.
-- Mapa operativo de referencia.
-- Clientes.
-- Historial, caja y estadísticas.
+## Funcionalidad implementada
+- Registro e inicio de sesión con Supabase Auth.
+- Alta del espacio de trabajo del restaurante y sucursal principal.
+- Separación de datos multiempresa mediante RLS y roles.
+- Alta y gestión de productos con precio, disponibilidad e imagen URL.
+- Alta y gestión de clientes, con teléfono y direcciones asociadas a pedidos.
+- Creación de pedidos transaccional desde RPC: valida productos en base de datos y guarda nombre, imagen y precio histórico del producto.
+- Flujo de preparación, pedido listo, asignación, retiro, recorrido y entrega.
+- Gestión de repartidores, invitación de acceso vinculada a una cuenta y app móvil del repartidor.
+- Acciones telefónicas y enlaces de WhatsApp.
+- GPS en vivo mientras la app del repartidor está abierta y el navegador mantiene el permiso de ubicación.
+- Mapa Leaflet con cartografía OpenStreetMap y marcadores para direcciones con coordenadas y última ubicación GPS.
+- Historial, exportación CSV, movimientos de caja y estadísticas calculadas desde los pedidos reales.
+- Actualización en tiempo real de pedidos, asignaciones y posiciones GPS mediante Supabase Realtime.
 
-Los datos visibles son demostrativos y se mantienen solo en memoria del navegador. No hay todavía autenticación, persistencia, GPS real, mapas/rutas reales, WhatsApp automático ni aislamiento multiempresa.
+## Abrir y configurar
+1. Publicar los archivos de la raíz del repositorio en un hosting HTTPS (GitHub Pages sirve para pruebas).
+2. En Supabase Auth, configurar las URLs de redirección del dominio publicado.
+3. Crear una cuenta desde la pantalla inicial. Si Supabase requiere confirmación de correo, confirmar el mensaje y luego iniciar sesión.
+4. Completar el nombre del restaurante y el nombre del propietario.
+5. Cargar el menú y los repartidores. En cada repartidor, generar un enlace de acceso y compartirlo para que cree su cuenta.
+6. Abrir la app en el teléfono del repartidor, aceptar la invitación y habilitar ubicación GPS.
 
-## Decisiones técnicas
+## Mapa, GPS y WhatsApp: límites reales
+- El mapa usa Leaflet y mosaicos de OpenStreetMap; no depende de Google Maps. Para operación comercial con volumen se debe configurar un proveedor de mosaicos/ruteo con SLA y revisar sus condiciones de uso. Esta versión muestra destinos y posiciones; aún no calcula rutas optimizadas giro a giro.
+- El GPS web actualiza la ubicación mientras la aplicación permanece abierta/en primer plano. Los navegadores móviles pueden suspender el seguimiento en segundo plano; para rastreo continuo se necesita una app nativa o una implementación de geolocalización background validada.
+- Llamada y WhatsApp abren los enlaces del teléfono. El aviso de llegada prepara un mensaje para que el repartidor lo envíe; no es un envío automático. Para automatización real se debe integrar WhatsApp Business Platform/Cloud API y sus plantillas aprobadas.
+- La geolocalización del cliente requiere coordenadas cargadas/confirmadas; no se inventan coordenadas a partir del texto de una dirección.
 
-- No se reutiliza la base de datos Supabase que estaba conectada a Meli Nails. Ese proyecto contiene datos y tablas de reservas de otro producto.
-- La siguiente etapa debe crear/configurar un proyecto Supabase dedicado a Delibery.
-- Modelo multiempresa desde el inicio: empresas, sucursales, miembros/roles, clientes, pedidos, repartidores, asignaciones, eventos de entrega y liquidaciones.
-- Row Level Security (RLS) debe aislar cada empresa en PostgreSQL; ocultar elementos en el frontend no es autorización.
-- El mapa debe ser configurable y propio de la plataforma, con proveedor cartográfico/geocodificador/ruteador definido antes de producción.
+## Base de datos y migraciones
+- Esquema base: `supabase/migrations/202612190001_delibery_core.sql`
+- Ajuste RLS para asignaciones: `supabase/migrations/202612190002_assignment_read_policy.sql`
+- Las migraciones ya fueron ejecutadas en el proyecto Supabase indicado. No volver a aplicarlas sobre esa misma base si se detecta que ya están registradas.
+- Todas las tablas operativas en `public` tienen RLS habilitado. Las funciones de autorización se guardan en el esquema no expuesto `private`.
 
-## Cómo probar
-
-Abrir `index.html` en un navegador. No requiere instalación para revisar el prototipo.
-
-## Próximos hitos
-
-1. Definir y crear el proyecto Supabase independiente.
-2. Diseñar esquema multi-tenant, políticas RLS, roles y auditoría.
-3. Implementar autenticación y onboarding de restaurantes.
-4. Conectar pedidos, clientes y repartidores a datos reales.
-5. Integrar cartografía, direcciones, navegación y seguimiento GPS.
-6. Añadir notificaciones, liquidaciones, historial y reportes.
-7. Pruebas de seguridad, flujos y despliegue.
+## Verificación y estado
+Esta entrega cubre el núcleo de operaciones para un restaurante y su app de reparto. No incluye todavía onboarding/invitaciones para empleados distintos de repartidores, sucursales múltiples con selector, carga de imágenes en Storage, checkout público, optimización comercial de rutas, integración oficial automática de WhatsApp, pagos/suscripciones ni pruebas de carga/penetración. Antes de usarla como servicio comercial en producción, completar pruebas con cuentas separadas de dos restaurantes, revisión de políticas, backups, monitoreo y un proveedor de mapas/rutas para producción.

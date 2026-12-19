@@ -2,57 +2,160 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101326"><meta name="description" content="Plataforma de gestión de pedidos y repartos para restaurantes.">
-<title>Delibery — Tu operación, bajo control</title>
+<meta name="theme-color" content="#111426"><meta name="description" content="Delibery: gestión de pedidos, clientes, repartidores y entregas para restaurantes.">
+<title>Delibery · Gestión de delivery</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#0c1020;--panel:#151a2e;--panel2:#1b2138;--line:#29304b;--muted:#929bb8;--text:#f5f6ff;--purple:#8b78ff;--cyan:#51d5d0;--green:#48c99a;--orange:#ffb86b;--red:#ff7185;--shadow:0 18px 50px #05071366;font-family:'DM Sans',sans-serif}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 65% -20%,#28204c 0,transparent 42%),var(--bg);color:var(--text);min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}.sidebar{padding:25px 16px;border-right:1px solid var(--line);background:#101529dd;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px;padding:3px 10px 30px}.brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--purple),#5946c9);display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 8px 25px #7664ff44}.brand strong{font:800 18px Manrope}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}.navlabel{font-size:10px;letter-spacing:1.7px;color:#727d9f;font-weight:700;padding:12px 12px 9px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#aab2cb;text-align:left;padding:12px;border-radius:11px;display:flex;align-items:center;gap:12px;font-size:13px;transition:.18s}.nav button:hover,.nav button.active{background:#29264a;color:white}.nav button.active{box-shadow:inset 3px 0 var(--purple)}.nav .ico{width:19px;text-align:center;font-size:16px}.sidebottom{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:14px;background:linear-gradient(145deg,#1c2140,#171b30)}.sidebottom b{font-size:12px}.sidebottom p{font-size:11px;color:var(--muted);line-height:1.5;margin:7px 0 12px}.sidebottom button{width:100%;border:0;background:#7564ec;color:white;border-radius:9px;padding:9px;font-size:11px;font-weight:700}
-main{min-width:0;padding:27px clamp(18px,3vw,42px) 55px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.crumb{font-size:11px;color:var(--muted);margin-bottom:5px}.top h1{font:800 clamp(22px,3vw,29px) Manrope;margin:0;letter-spacing:-1px}.topright{display:flex;align-items:center;gap:10px}.datepill,.userpill{border:1px solid var(--line);background:#171c31;border-radius:12px;padding:10px 13px;font-size:11px;color:#c6cce0}.userpill{display:flex;align-items:center;gap:9px}.avatar{width:27px;height:27px;border-radius:9px;background:#6555c7;display:grid;place-items:center;font-weight:700}.primary{border:0;background:linear-gradient(120deg,#8e7bff,#6958e8);color:white;padding:11px 16px;border-radius:10px;font-size:12px;font-weight:700;box-shadow:0 8px 22px #7664ff33}.primary:hover{filter:brightness(1.1)}.ghost{border:1px solid var(--line);background:#1a2036;color:#dce1f5;padding:10px 13px;border-radius:10px;font-size:11px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:19px}.stat,.card{background:linear-gradient(145deg,#191f35,#14192c);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:17px}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.staticon{width:30px;height:30px;border-radius:10px;background:#29254b;color:#aa9eff;display:grid;place-items:center}.stat strong{display:block;font:800 27px Manrope;margin:13px 0 4px}.trend{font-size:10px;color:var(--green)}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:16px}.card{padding:18px;min-width:0}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.cardhead h2{font:700 14px Manrope;margin:0}.sub{font-size:10px;color:var(--muted);margin-top:5px}.linkbtn{border:0;background:none;color:#a99cff;font-size:11px}.orderlist{display:grid;gap:9px}.order{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:11px;align-items:center;padding:11px;border:1px solid #29304a;border-radius:12px;background:#171d31}.ordericon{width:40px;height:40px;border-radius:12px;background:#29264b;display:grid;place-items:center;font-size:18px}.order b{font-size:12px}.order small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.price{text-align:right;font-weight:700;font-size:12px}.status{display:inline-block;margin-top:5px;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:700;background:#293b3c;color:#70e0bd}.status.pending{background:#493b2a;color:#ffc57d}.status.route{background:#2c3158;color:#a9a5ff}.mapbox{height:245px;border-radius:13px;border:1px solid #353653;overflow:hidden;position:relative;background-color:#1b2440;background-image:linear-gradient(32deg,transparent 47%,#343d5c 48%,#343d5c 49%,transparent 50%),linear-gradient(118deg,transparent 46%,#303955 47%,#303955 48%,transparent 49%),linear-gradient(90deg,transparent 48%,#293550 49%,#293550 50%,transparent 51%);background-size:130px 110px,170px 130px,95px 100px}.mapbox:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 23% 35%,#8b78ff22,transparent 22%),radial-gradient(circle at 72% 70%,#51d5d022,transparent 20%)}.maplabel{position:absolute;z-index:2;top:12px;left:12px;background:#11182bdc;border:1px solid #414968;padding:7px 10px;border-radius:8px;font-size:10px}.pin{position:absolute;z-index:3;width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#8b78ff;border:3px solid #d5ceff;box-shadow:0 4px 15px #0008}.pin:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:white;top:8px;left:8px}.pin.p1{left:24%;top:36%}.pin.p2{left:62%;top:58%;background:#45cda4;border-color:#b5ffe3}.pin.p3{left:77%;top:24%;background:#ffb86b;border-color:#ffe0b6}.maplegend{display:flex;gap:14px;margin-top:12px;color:var(--muted);font-size:10px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--purple)}.dot.green{background:var(--green)}.dot.orange{background:var(--orange)}.bottomgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.driver{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #272e47}.driver:last-child{border:0}.driverpic{width:34px;height:34px;border-radius:11px;background:#303451;display:grid;place-items:center}.driverinfo{flex:1}.driverinfo b{font-size:11px}.driverinfo small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.available{font-size:9px;color:var(--green)}.bars{display:grid;gap:13px}.barrow{display:grid;grid-template-columns:72px 1fr 28px;align-items:center;gap:9px;font-size:10px;color:var(--muted)}.bar{height:7px;background:#2b314b;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#7464e7,#aa9bff)}.view{display:none}.view.active{display:block;animation:fade .22s ease}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:590px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #292f48;font-size:11px}th{color:#7f89a8;font-weight:600}td{color:#e0e4f4}td small{display:block;color:var(--muted);margin-top:4px}.toolbar{display:flex;gap:9px;margin-bottom:15px;flex-wrap:wrap}.toolbar input,.toolbar select,.field input,.field textarea,.field select{background:#10162a;border:1px solid #303752;color:white;border-radius:9px;padding:10px 12px;font-size:11px;outline:none}.toolbar input{min-width:190px}.empty{padding:30px;text-align:center;color:var(--muted);font-size:12px}.mobilehead{display:none}
-@media(max-width:1000px){.app{grid-template-columns:210px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.bottomgrid{grid-template-columns:1fr}}
-@media(max-width:680px){.app{display:block}.sidebar{position:fixed;z-index:20;left:-270px;top:0;width:250px;transition:left .22s;box-shadow:var(--shadow)}.sidebar.open{left:0}.mobilehead{display:flex;align-items:center;gap:10px}.mobilehead button{background:#1a2036;border:1px solid var(--line);color:white;border-radius:9px;padding:8px 11px}.top{align-items:flex-start}.topright .datepill{display:none}.topright .userpill{display:none}main{padding:18px 14px 35px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.stathead{font-size:10px}.card{padding:14px}.order{grid-template-columns:36px 1fr auto;padding:9px}.ordericon{width:35px;height:35px}.top h1{font-size:22px}}
-</style></head>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="./styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="./supabase-config.js"></script>
+<script defer src="./app.js"></script>
+</head>
 <body>
-<div class="app">
-<aside class="sidebar" id="sidebar"><div class="brand"><div class="brandmark">D</div><div><strong>delibery</strong><small>OPERACIONES</small></div></div>
-<div class="navlabel">GESTIÓN PRINCIPAL</div><nav class="nav" id="nav">
-<button class="active" data-view="inicio"><span class="ico">◫</span>Resumen</button><button data-view="pedidos"><span class="ico">▤</span>Pedidos</button><button data-view="repartidores"><span class="ico">♙</span>Repartidores</button><button data-view="mapa"><span class="ico">⌖</span>Mapa y recorridos</button><button data-view="clientes"><span class="ico">♧</span>Clientes</button>
-<div class="navlabel">CONTROL DEL NEGOCIO</div><button data-view="historial"><span class="ico">◷</span>Historial de entregas</button><button data-view="caja"><span class="ico">＄</span>Caja y liquidaciones</button><button data-view="estadisticas"><span class="ico">▥</span>Estadísticas</button>
-</nav><div class="sidebottom"><b>Tu operación, bajo control</b><p>Gestioná pedidos, repartidores y entregas desde un solo lugar.</p><button id="helpBtn">Centro de ayuda</button></div></aside>
-<main><header class="top"><div><div class="mobilehead"><button id="menuBtn" aria-label="Abrir menú">☰</button><span style="font:800 15px Manrope">delibery</span></div><div class="crumb">Panel / <span id="crumb">Resumen</span></div><h1 id="pageTitle">Resumen de operaciones</h1></div><div class="topright"><div class="datepill" id="today"></div><div class="userpill"><div class="avatar">R</div><span>Restaurante demo</span></div><button class="primary" id="newOrder">＋ Nuevo pedido</button></div></header>
-<section class="view active" id="view-inicio">
-<div class="stats">
-<div class="stat"><div class="stathead">Pedidos de hoy <span class="staticon">▤</span></div><strong>48</strong><div class="trend">↑ 12% <span style="color:var(--muted)">vs. ayer</span></div></div>
-<div class="stat"><div class="stathead">En preparación <span class="staticon">◷</span></div><strong>08</strong><div class="sub">Requieren seguimiento</div></div>
-<div class="stat"><div class="stathead">En camino <span class="staticon">⌖</span></div><strong>12</strong><div class="sub">Repartidores en calle</div></div>
-<div class="stat"><div class="stathead">Entregados <span class="staticon">✓</span></div><strong>28</strong><div class="trend">58% de los pedidos</div></div></div>
-<div class="layout"><article class="card"><div class="cardhead"><div><h2>Pedidos recientes</h2><div class="sub">Actividad de tu restaurante en tiempo real (demo)</div></div><button class="linkbtn" data-go="pedidos">Ver todos →</button></div><div class="orderlist" id="recentOrders"></div></article>
-<article class="card"><div class="cardhead"><div><h2>Mapa de entregas</h2><div class="sub">Vista operativa ilustrativa · Tucumán</div></div><button class="linkbtn" data-go="mapa">Abrir mapa →</button></div><div class="mapbox"><span class="maplabel">San Miguel de Tucumán</span><i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i></div><div class="maplegend"><span><i class="dot"></i>Asignado</span><span><i class="dot green"></i>En camino</span><span><i class="dot orange"></i>Pendiente</span></div></article></div>
-<div class="bottomgrid"><article class="card"><div class="cardhead"><div><h2>Estado de repartidores</h2><div class="sub">Disponibilidad del equipo</div></div><button class="linkbtn" data-go="repartidores">Ver equipo →</button></div><div id="driverPreview"></div></article>
-<article class="card"><div class="cardhead"><div><h2>Pedidos por estado</h2><div class="sub">Distribución de la jornada</div></div></div><div class="bars"><div class="barrow"><span>Entregados</span><div class="bar"><i style="width:78%"></i></div><b>28</b></div><div class="barrow"><span>En camino</span><div class="bar"><i style="width:42%"></i></div><b>12</b></div><div class="barrow"><span>Preparación</span><div class="bar"><i style="width:28%"></i></div><b>8</b></div><div class="barrow"><span>Pendientes</span><div class="bar"><i style="width:12%"></i></div><b>4</b></div></div></article></div></section>
-<section class="view" id="view-pedidos"><article class="card"><div class="cardhead"><div><h2>Gestión de pedidos</h2><div class="sub">Registrá, organizá y asigná cada entrega.</div></div><button class="primary" id="newOrder2">＋ Nuevo pedido</button></div><div class="toolbar"><input id="orderSearch" placeholder="Buscar pedido o cliente…"><select id="orderFilter"><option value="">Todos los estados</option><option>Pendiente</option><option>Preparando</option><option>En camino</option><option>Entregado</option></select></div><div class="tablewrap"><table><thead><tr><th>PEDIDO</th><th>CLIENTE</th><th>DIRECCIÓN</th><th>IMPORTE</th><th>ESTADO</th></tr></thead><tbody id="ordersTable"></tbody></table></div></article></section>
-<section class="view" id="view-repartidores"><article class="card"><div class="cardhead"><div><h2>Equipo de repartidores</h2><div class="sub">Disponibilidad y entregas asignadas.</div></div><button class="primary" id="addDriver">＋ Agregar repartidor</button></div><div class="tablewrap"><table><thead><tr><th>REPARTIDOR</th><th>TELÉFONO</th><th>ESTADO</th><th>ENTREGAS ACTIVAS</th></tr></thead><tbody id="driversTable"></tbody></table></div></article></section>
-<section class="view" id="view-mapa"><article class="card"><div class="cardhead"><div><h2>Mapa operativo</h2><div class="sub">Diseñado para incorporar cartografía, geocodificación y rutas propias.</div></div><span class="status route">Vista preliminar</span></div><div class="mapbox" style="height:min(58vh,500px)"><span class="maplabel">San Miguel de Tucumán · mapa ilustrativo</span><i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i></div><p class="sub" style="line-height:1.7;margin:13px 0 0">Esta vista todavía no consulta mapas ni GPS reales. La integración cartográfica se implementará con proveedor configurable, sin obligar al repartidor a abrir Google Maps.</p></article></section>
-<section class="view" id="view-clientes"><article class="card"><div class="cardhead"><div><h2>Clientes</h2><div class="sub">Contactos y direcciones frecuentes.</div></div></div><div class="tablewrap"><table><thead><tr><th>CLIENTE</th><th>TELÉFONO</th><th>DIRECCIÓN HABITUAL</th><th>PEDIDOS</th></tr></thead><tbody><tr><td>Lucía Fernández</td><td>381 555-0101</td><td>Barrio Norte</td><td>12</td></tr><tr><td>Marcos Díaz</td><td>381 555-0102</td><td>Yerba Buena</td><td>8</td></tr><tr><td>Camila Ruiz</td><td>381 555-0103</td><td>Centro</td><td>6</td></tr></tbody></table></div></article></section>
-<section class="view" id="view-historial"><article class="card"><div class="cardhead"><div><h2>Historial de entregas</h2><div class="sub">Trazabilidad de pedidos y tiempos de entrega.</div></div><button class="ghost" id="exportCsv">Exportar CSV</button></div><div class="empty">El historial completo aparecerá cuando conectemos la base de datos.</div></article></section>
-<section class="view" id="view-caja"><article class="card"><div class="cardhead"><div><h2>Caja y liquidaciones</h2><div class="sub">Control de cobros, efectivo y rendiciones.</div></div></div><div class="stats"><div class="stat"><div class="stathead">Cobrado hoy</div><strong>$ 284.500</strong></div><div class="stat"><div class="stathead">A rendir</div><strong>$ 42.000</strong></div><div class="stat"><div class="stathead">Liquidado</div><strong>$ 198.000</strong></div><div class="stat"><div class="stathead">Pendiente</div><strong>$ 44.500</strong></div></div><div class="empty">Importes ilustrativos. La caja real se conectará a los pedidos y repartidores.</div></article></section>
-<section class="view" id="view-estadisticas"><article class="card"><div class="cardhead"><div><h2>Estadísticas</h2><div class="sub">Indicadores de rendimiento del negocio.</div></div></div><div class="empty">Los reportes se calcularán con datos reales una vez configurado el backend.</div></article></section>
-</main></div>
-<div id="modal" style="display:none;position:fixed;inset:0;background:#050713bb;z-index:40;place-items:center;padding:16px"><form id="orderForm" style="width:min(100%,440px);background:#171d32;border:1px solid #343c5b;border-radius:18px;padding:22px;box-shadow:var(--shadow)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><b style="font:700 16px Manrope">Nuevo pedido</b><button type="button" id="closeModal" class="ghost">✕</button></div><div class="field" style="display:grid;gap:6px;margin-bottom:12px"><label style="font-size:11px;color:var(--muted)">Nombre del cliente</label><input name="client" required placeholder="Ej. Juan Pérez"></div><div class="field" style="display:grid;gap:6px;margin-bottom:12px"><label style="font-size:11px;color:var(--muted)">Teléfono</label><input name="phone" required placeholder="381…"></div><div class="field" style="display:grid;gap:6px;margin-bottom:12px"><label style="font-size:11px;color:var(--muted)">Dirección de entrega</label><input name="address" required placeholder="Calle, altura y barrio"></div><div class="field" style="display:grid;gap:6px;margin-bottom:17px"><label style="font-size:11px;color:var(--muted)">Importe (ARS)</label><input name="amount" type="number" min="0" required placeholder="0"></div><button class="primary" style="width:100%">Crear pedido de prueba</button><p style="font-size:10px;color:var(--muted);line-height:1.5;margin:12px 0 0">Prototipo visual: los datos se mantienen solo en esta sesión del navegador.</p></form></div>
-<script>
-const $=s=>document.querySelector(s);const orders=[{id:'DL-1048',client:'Lucía Fernández',address:'Barrio Norte',amount:12500,status:'En camino',icon:'🍔'},{id:'DL-1047',client:'Marcos Díaz',address:'Yerba Buena',amount:9800,status:'Preparando',icon:'🍕'},{id:'DL-1046',client:'Camila Ruiz',address:'Centro',amount:15400,status:'Pendiente',icon:'🥪'},{id:'DL-1045',client:'Santiago López',address:'Villa Luján',amount:11200,status:'Entregado',icon:'🍟'}];const drivers=[{name:'Nicolás Herrera',phone:'381 555-0110',status:'Disponible',count:2,icon:'NH'},{name:'Agustín Gómez',phone:'381 555-0111',status:'En reparto',count:3,icon:'AG'},{name:'Bruno Medina',phone:'381 555-0112',status:'Disponible',count:0,icon:'BM'}];
-const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(n);
-function statusClass(s){return s==='En camino'?'route':s==='Pendiente'?'pending':''}
-function renderOrders(){const recent=$('#recentOrders');recent.innerHTML=orders.slice(0,4).map(o=>'<div class="order"><div class="ordericon">'+o.icon+'</div><div><b>'+o.id+' · '+o.client+'</b><small>'+o.address+' · '+o.status+'</small></div><div class="price">'+money(o.amount)+'<br><span class="status '+statusClass(o.status)+'">'+o.status+'</span></div></div>').join('');const q=($('#orderSearch')?.value||'').toLowerCase(),filter=$('#orderFilter')?.value||'';$('#ordersTable').innerHTML=orders.filter(o=>(!filter||o.status===filter)&&(!q||(o.id+o.client+o.address).toLowerCase().includes(q))).map(o=>'<tr><td><b>'+o.id+'</b><small>Hoy</small></td><td>'+o.client+'</td><td>'+o.address+'</td><td><b>'+money(o.amount)+'</b></td><td><span class="status '+statusClass(o.status)+'">'+o.status+'</span></td></tr>').join('')||'<tr><td colspan="5" class="empty">No hay pedidos para este filtro.</td></tr>'}
-function renderDrivers(){$('#driverPreview').innerHTML=drivers.slice(0,3).map(d=>'<div class="driver"><div class="driverpic">'+d.icon+'</div><div class="driverinfo"><b>'+d.name+'</b><small>'+d.count+' entregas activas</small></div><span class="available">● '+d.status+'</span></div>').join('');$('#driversTable').innerHTML=drivers.map(d=>'<tr><td><b>'+d.name+'</b></td><td>'+d.phone+'</td><td><span class="status">'+d.status+'</span></td><td>'+d.count+'</td></tr>').join('')}
-const titles={inicio:'Resumen de operaciones',pedidos:'Gestión de pedidos',repartidores:'Repartidores',mapa:'Mapa y recorridos',clientes:'Clientes',historial:'Historial de entregas',caja:'Caja y liquidaciones',estadisticas:'Estadísticas'};
-function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));document.querySelectorAll('.nav button[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v));$('#pageTitle').textContent=titles[v];$('#crumb').textContent=titles[v];$('#sidebar').classList.remove('open')}
-$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)go(b.dataset.view)});document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));$('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
-$('#today').textContent=new Intl.DateTimeFormat('es-AR',{weekday:'short',day:'numeric',month:'short'}).format(new Date());
-function openModal(){$('#modal').style.display='grid'}function closeModal(){$('#modal').style.display='none'}$('#newOrder').onclick=openModal;$('#newOrder2').onclick=openModal;$('#closeModal').onclick=closeModal;$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))closeModal()});
-$('#orderForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);orders.unshift({id:'DL-'+(1049+orders.length-4),client:f.get('client'),address:f.get('address'),amount:Number(f.get('amount')),status:'Pendiente',icon:'📦'});renderOrders();go('pedidos');closeModal();e.currentTarget.reset()});
-$('#orderSearch').addEventListener('input',renderOrders);$('#orderFilter').addEventListener('change',renderOrders);
-$('#addDriver').onclick=()=>alert('El alta de repartidores se habilitará al conectar la base de datos.');$('#helpBtn').onclick=()=>alert('Centro de ayuda: próximamente.');$('#exportCsv').onclick=()=>{const rows=[['Pedido','Cliente','Dirección','Importe','Estado'],...orders.map(o=>[o.id,o.client,o.address,o.amount,o.status])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='historial-demo.csv';a.click();URL.revokeObjectURL(a.href)};
-renderOrders();renderDrivers();
-</script></body></html>
+<div id="toast" role="status" aria-live="polite"></div>
+<section id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="brand auth-brand"><span class="brand-mark">D</span><span><b>delibery</b><small>Tu operación, bajo control</small></span></div>
+    <div class="auth-intro"><span class="eyebrow">PLATAFORMA DE DELIVERY</span><h1 id="authTitle">Ingresá a tu operación</h1><p id="authDescription">Administrá pedidos, repartidores y entregas desde un solo lugar.</p></div>
+    <div class="auth-tabs"><button class="active" data-auth-tab="login">Iniciar sesión</button><button data-auth-tab="register">Crear cuenta</button></div>
+    <form id="loginForm" class="auth-form">
+      <label>Correo electrónico<input type="email" name="email" autocomplete="email" required placeholder="tu@restaurante.com"></label>
+      <label>Contraseña<input type="password" name="password" autocomplete="current-password" required minlength="8" placeholder="Tu contraseña"></label>
+      <button class="btn primary wide" type="submit">Ingresar</button>
+      <button class="text-button" type="button" id="forgotPassword">Olvidé mi contraseña</button>
+    </form>
+    <form id="registerForm" class="auth-form hidden">
+      <label>Nombre del restaurante<input name="company" required minlength="2" maxlength="120" placeholder="Ej. Hamburguesería Central"></label>
+      <label>Tu nombre completo<input name="full_name" required minlength="2" maxlength="120" placeholder="Nombre y apellido"></label>
+      <label>Teléfono<input name="phone" inputmode="tel" placeholder="381..."></label>
+      <label>Correo electrónico<input type="email" name="email" autocomplete="email" required placeholder="tu@restaurante.com"></label>
+      <label>Contraseña<input type="password" name="password" autocomplete="new-password" required minlength="8" placeholder="Mínimo 8 caracteres"></label>
+      <button class="btn primary wide" type="submit">Crear mi restaurante</button>
+      <p class="fine-print">Al crear la cuenta se configura un espacio privado para tu restaurante. Los datos no se comparten con otros comercios.</p>
+    </form>
+    <p class="auth-foot">Conexión segura · Supabase Auth</p>
+  </div>
+</section>
+
+<section id="onboardingScreen" class="auth-screen hidden">
+  <div class="auth-card">
+    <div class="brand auth-brand"><span class="brand-mark">D</span><span><b>delibery</b><small>Configuración inicial</small></span></div>
+    <div class="auth-intro"><span class="eyebrow">UN ÚLTIMO PASO</span><h1>Configurá tu restaurante</h1><p>Tu cuenta ya está autenticada. Completá los datos para crear tu espacio de trabajo.</p></div>
+    <form id="onboardingForm" class="auth-form">
+      <label>Nombre del restaurante<input name="company" required minlength="2" maxlength="120" placeholder="Nombre comercial"></label>
+      <label>Tu nombre completo<input name="full_name" required minlength="2" maxlength="120" placeholder="Nombre y apellido"></label>
+      <label>Teléfono<input name="phone" inputmode="tel" placeholder="381..."></label>
+      <button class="btn primary wide">Crear espacio de trabajo</button>
+    </form>
+    <button class="text-button" id="logoutOnboarding">Cerrar sesión</button>
+  </div>
+</section>
+
+<section id="driverScreen" class="driver-screen hidden">
+  <header class="driver-top"><div class="brand"><span class="brand-mark">D</span><span><b>delibery</b><small>App del repartidor</small></span></div><button id="driverLogout" class="btn quiet">Salir</button></header>
+  <main class="driver-main">
+    <div class="driver-welcome"><span class="eyebrow">TU JORNADA</span><h1 id="driverHello">Mis entregas</h1><p id="driverCompany"></p></div>
+    <div class="tracking-panel"><div><b>Ubicación en vivo</b><small id="trackingState">El seguimiento se activa mientras mantenés esta pantalla abierta.</small></div><button id="trackingButton" class="btn primary">Activar GPS</button></div>
+    <div id="driverOrders" class="driver-orders"></div>
+  </main>
+</section>
+
+<div id="appShell" class="app-shell hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">D</span><span><b>delibery</b><small>OPERACIONES</small></span></div>
+    <div class="sidebar-company"><span class="company-avatar" id="companyAvatar">R</span><span><b id="companyName">Restaurante</b><small id="userRole">Administrador</small></span></div>
+    <nav id="mainNav">
+      <span class="nav-label">GESTIÓN PRINCIPAL</span>
+      <button class="nav-item active" data-view="dashboard"><span>▦</span>Resumen</button>
+      <button class="nav-item" data-view="orders"><span>▤</span>Pedidos <i id="pendingBadge" class="nav-badge hidden">0</i></button>
+      <button class="nav-item" data-view="drivers"><span>♙</span>Repartidores</button>
+      <button class="nav-item" data-view="products"><span>▧</span>Productos y menú</button>
+      <button class="nav-item" data-view="customers"><span>♧</span>Clientes</button>
+      <button class="nav-item" data-view="map"><span>⌖</span>Mapa operativo</button>
+      <span class="nav-label">CONTROL DEL NEGOCIO</span>
+      <button class="nav-item" data-view="history"><span>◷</span>Historial</button>
+      <button class="nav-item" data-view="cash"><span>$</span>Caja y liquidaciones</button>
+      <button class="nav-item" data-view="reports"><span>▥</span>Estadísticas</button>
+      <button class="nav-item" data-view="settings"><span>⚙</span>Configuración</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="secure-dot"></div><span><b>Espacio privado</b><small>Datos aislados por restaurante</small></span><button id="logoutButton" aria-label="Cerrar sesión">↗</button></div>
+  </aside>
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left"><button id="menuToggle" class="menu-toggle" aria-label="Abrir menú">☰</button><div><div class="breadcrumb">Delibery <span>/</span> <b id="breadcrumbCurrent">Resumen</b></div><h1 id="pageTitle">Resumen de operaciones</h1></div></div>
+      <div class="topbar-right"><span id="todayLabel" class="today-label"></span><span class="user-chip"><i id="userInitial">R</i><span id="topUserName">Usuario</span></span><button class="btn primary" id="newOrderButton">＋ Nuevo pedido</button></div>
+    </header>
+    <div id="globalError" class="global-error hidden"></div>
+
+    <section id="view-dashboard" class="view active">
+      <div class="welcome-row"><div><span class="eyebrow">PANEL DE CONTROL</span><h2>Así está tu delivery hoy</h2><p>Información actualizada desde tus pedidos y repartidores.</p></div><span class="live-pill"><i></i> Datos en vivo</span></div>
+      <div id="dashboardStats" class="stats-grid"></div>
+      <div class="dashboard-grid">
+        <article class="panel"><div class="panel-heading"><div><h3>Pedidos recientes</h3><p>Últimos pedidos registrados</p></div><button class="inline-link" data-go="orders">Ver todos →</button></div><div id="recentOrders" class="recent-orders"></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Mapa de entregas</h3><p>Pedidos y última ubicación de repartidores</p></div><button class="inline-link" data-go="map">Abrir mapa →</button></div><div id="dashboardMap" class="mini-map"></div><div class="map-legend"><span><i class="legend-dot customer"></i>Destino</span><span><i class="legend-dot driver"></i>Repartidor</span></div></article>
+      </div>
+      <div class="dashboard-grid lower-grid">
+        <article class="panel"><div class="panel-heading"><div><h3>Equipo de reparto</h3><p>Disponibilidad actual</p></div><button class="inline-link" data-go="drivers">Ver equipo →</button></div><div id="driverPreview"></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Actividad por estado</h3><p>Distribución de pedidos del período</p></div></div><div id="statusBreakdown" class="status-breakdown"></div></article>
+      </div>
+    </section>
+
+    <section id="view-orders" class="view">
+      <div class="section-toolbar"><div><h2>Gestión de pedidos</h2><p>Registrá cada pedido y seguí su recorrido.</p></div><button class="btn primary" id="newOrderButton2">＋ Nuevo pedido</button></div>
+      <div class="panel"><div class="filters"><input id="orderSearch" placeholder="Buscar por pedido, cliente o teléfono"><select id="orderStatusFilter"><option value="">Todos los estados</option><option value="received">Recibido</option><option value="preparing">Preparando</option><option value="ready">Listo para asignar</option><option value="assigned">Asignado</option><option value="picked_up">Retirado</option><option value="on_the_way">En camino</option><option value="delivered">Entregado</option><option value="failed">Fallido</option><option value="cancelled">Cancelado</option></select></div><div class="table-wrap"><table><thead><tr><th>PEDIDO / FECHA</th><th>CLIENTE</th><th>PRODUCTOS</th><th>DESTINO</th><th>TOTAL</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody id="ordersTable"></tbody></table></div><div id="ordersEmpty" class="empty-state hidden">Todavía no hay pedidos. Registrá el primero con «Nuevo pedido».</div></div>
+    </section>
+
+    <section id="view-products" class="view">
+      <div class="section-toolbar"><div><h2>Productos y menú</h2><p>El precio y la imagen se guardan en cada pedido como una copia del producto seleccionado.</p></div><button class="btn primary" id="addProductButton">＋ Agregar producto</button></div>
+      <div id="productsGrid" class="products-grid"></div>
+      <div id="productsEmpty" class="empty-state hidden">Todavía no cargaste productos. Agregá tu menú para crear pedidos con nombre, precio e imagen correctos.</div>
+    </section>
+
+    <section id="view-drivers" class="view">
+      <div class="section-toolbar"><div><h2>Repartidores</h2><p>Gestioná el equipo y vinculá sus cuentas para usar la app de reparto.</p></div><button class="btn primary" id="addDriverButton">＋ Agregar repartidor</button></div>
+      <div class="panel"><div class="table-wrap"><table><thead><tr><th>REPARTIDOR</th><th>TELÉFONO</th><th>VEHÍCULO</th><th>ESTADO</th><th>APP</th><th>ACCIONES</th></tr></thead><tbody id="driversTable"></tbody></table></div><div id="driversEmpty" class="empty-state hidden">Todavía no agregaste repartidores.</div></div>
+    </section>
+
+    <section id="view-customers" class="view">
+      <div class="section-toolbar"><div><h2>Clientes</h2><p>Se guardan automáticamente al registrar un pedido.</p></div><input id="customerSearch" class="search-field" placeholder="Buscar cliente…"></div>
+      <div class="panel"><div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>TELÉFONO</th><th>ÚLTIMA DIRECCIÓN</th><th>PEDIDOS</th><th>CONTACTO</th></tr></thead><tbody id="customersTable"></tbody></table></div><div id="customersEmpty" class="empty-state hidden">Los clientes aparecerán al registrar los primeros pedidos.</div></div>
+    </section>
+
+    <section id="view-map" class="view">
+      <div class="section-toolbar"><div><h2>Mapa operativo</h2><p>Cartografía OpenStreetMap integrada en Delibery. No usa Google Maps.</p></div><button class="btn quiet" id="refreshMapButton">Actualizar ubicaciones</button></div>
+      <div class="panel map-panel"><div id="operationsMap" class="operations-map"></div><div class="map-footnote">Los pedidos aparecen cuando tienen coordenadas. La ubicación del repartidor se actualiza mientras la app de reparto permanece activa y cuenta con permiso GPS.</div></div>
+    </section>
+
+    <section id="view-history" class="view">
+      <div class="section-toolbar"><div><h2>Historial de entregas</h2><p>Trazabilidad de pedidos, repartidores, horarios y resultado.</p></div><button class="btn quiet" id="exportHistoryButton">↓ Exportar CSV</button></div>
+      <div class="panel"><div class="filters"><input id="historySearch" placeholder="Buscar pedido o cliente"><select id="historyStatusFilter"><option value="">Todos los resultados</option><option value="delivered">Entregados</option><option value="failed">Fallidos</option><option value="cancelled">Cancelados</option></select></div><div class="table-wrap"><table><thead><tr><th>PEDIDO</th><th>CLIENTE</th><th>REPARTIDOR</th><th>CREADO</th><th>FINALIZADO</th><th>RESULTADO</th></tr></thead><tbody id="historyTable"></tbody></table></div></div>
+    </section>
+
+    <section id="view-cash" class="view">
+      <div class="section-toolbar"><div><h2>Caja y liquidaciones</h2><p>Registrá cobros, rendiciones y gastos del reparto.</p></div><button class="btn primary" id="addCashButton">＋ Registrar movimiento</button></div>
+      <div id="cashStats" class="stats-grid compact-stats"></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Movimientos de caja</h3><p>Ingresos y egresos registrados</p></div></div><div class="table-wrap"><table><thead><tr><th>FECHA</th><th>TIPO</th><th>DESCRIPCIÓN</th><th>MÉTODO</th><th>IMPORTE</th></tr></thead><tbody id="cashTable"></tbody></table></div><div id="cashEmpty" class="empty-state hidden">Todavía no hay movimientos de caja.</div></div>
+    </section>
+
+    <section id="view-reports" class="view">
+      <div class="section-toolbar"><div><h2>Estadísticas</h2><p>Indicadores calculados a partir de los datos reales del restaurante.</p></div><select id="reportPeriod" class="search-field"><option value="today">Hoy</option><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option></select></div>
+      <div id="reportStats" class="stats-grid"></div><div class="panel"><div class="panel-heading"><div><h3>Pedidos por estado</h3><p>Período seleccionado</p></div></div><div id="reportBars" class="status-breakdown"></div></div>
+    </section>
+
+    <section id="view-settings" class="view">
+      <div class="section-toolbar"><div><h2>Configuración</h2><p>Datos de tu negocio y estado de la cuenta.</p></div></div>
+      <div class="settings-grid"><article class="panel"><h3>Datos del restaurante</h3><form id="companySettingsForm" class="stack-form"><label>Nombre comercial<input name="name" required maxlength="120"></label><label>Teléfono de contacto<input name="phone"></label><label>Correo de contacto<input name="email" type="email"></label><label>Zona horaria<select name="timezone"><option value="America/Argentina/Tucuman">Argentina · Tucumán</option><option value="America/Argentina/Buenos_Aires">Argentina · Buenos Aires</option></select></label><button class="btn primary">Guardar cambios</button></form></article><article class="panel"><h3>Tu cuenta</h3><div id="accountInfo" class="account-info"></div><div class="security-note"><b>Seguridad multiempresa</b><p>Los datos operativos están protegidos con Row Level Security. Cada consulta se valida contra la membresía de la empresa en PostgreSQL.</p></div></article></div>
+    </section>
+  </main>
+</div>
+
+<div id="modalLayer" class="modal-layer hidden">
+  <div id="modalCard" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header"><div><span class="eyebrow">DELIVERY</span><h2 id="modalTitle">Nuevo registro</h2></div><button class="modal-close" id="closeModalButton" aria-label="Cerrar">×</button></div>
+    <div id="modalContent"></div>
+  </div>
+</div>
+</body></html>
