@@ -304,3 +304,8 @@
   .dashboard-panel .status-pill{padding:4px 6px;font-size:7px}
   .recent-order .recent-price{font-size:8px}
 }
+
+@media(max-width:720px){
+  .mobile-alerts>svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .mobile-nav-item.active>span{color:inherit}
+}
