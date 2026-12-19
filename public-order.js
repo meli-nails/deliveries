@@ -19,11 +19,14 @@
     $('#publicCartItems').innerHTML=items.length?items.map(i=>'<div class="public-cart-item"><div><b>'+esc(i.name)+'</b><small>'+money(i.price)+' c/u</small></div><div class="public-qty"><button type="button" data-cart-change="'+i.id+'" data-delta="-1" aria-label="Quitar uno">−</button><b>'+i.quantity+'</b><button type="button" data-cart-change="'+i.id+'" data-delta="1" aria-label="Agregar uno">+</button></div><strong>'+money(i.price*i.quantity)+'</strong></div>').join(''):'<div class="empty-state">Elegí productos del menú para comenzar.</div>';
     $('#publicCartTotal').textContent=money(items.reduce((n,i)=>n+i.price*i.quantity,0));
   }
-  function addProduct(id,delta=1){
+  function addProduct(id,delta=1,notify=false){
     const p=state.menu.products.find(x=>x.id===id);if(!p)return;
     const current=state.cart.get(id),quantity=(current?.quantity||0)+delta;
-    if(quantity<=0)state.cart.delete(id);else if(quantity<=99)state.cart.set(id,{id:p.id,name:p.name,price:Number(p.price),quantity});
+    if(quantity<=0)state.cart.delete(id);
+    else if(quantity<=99)state.cart.set(id,{id:p.id,name:p.name,price:Number(p.price),quantity});
+    else return;
     renderCart();
+    if(notify&&delta>0)toast('Se agregó '+p.name+' a tu pedido.');
   }
   function initMap(){
     const el=$('#publicOrderMap');if(!el||!window.L)return;
@@ -72,7 +75,7 @@
     if(error||!data){show('publicOrderUnavailable');return;}
     state.menu=data;$('#publicCompanyName').textContent=data.company_name;$('#publicBranchName').textContent=[data.branch_name,data.locality].filter(Boolean).join(' · ');
     renderProducts();renderCart();show('publicOrderContent');initMap();$('#publicOrderForm').addEventListener('submit',submit);
-    $('#publicProductGrid').addEventListener('click',e=>{const b=e.target.closest('[data-add-product]');if(b)addProduct(b.dataset.addProduct);});
+    $('#publicProductGrid').addEventListener('click',e=>{const b=e.target.closest('[data-add-product]');if(b)addProduct(b.dataset.addProduct,1,true);});
     $('#publicCartItems').addEventListener('click',e=>{const b=e.target.closest('[data-cart-change]');if(b)addProduct(b.dataset.cartChange,Number(b.dataset.delta));});
   }
   init().catch(error=>{console.error(error);show('publicOrderUnavailable');});
