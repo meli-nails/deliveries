@@ -37,6 +37,28 @@
     const msg=error?.message||fallback;
     notify(msg.length>150?fallback:msg,true);
   }
+
+  function setFormBusy(form,busy,label='Procesando...') {
+    const button=form.querySelector('button[type="submit"],button:not([type])');
+    if(!button) return;
+    if(busy) {
+      form.dataset.busy='true';
+      if(!button.dataset.originalText) button.dataset.originalText=button.textContent;
+      button.disabled=true;
+      button.textContent=label;
+      return;
+    }
+    delete form.dataset.busy;
+    button.disabled=false;
+    if(button.dataset.originalText) {
+      button.textContent=button.dataset.originalText;
+      delete button.dataset.originalText;
+    }
+  }
+  function isDuplicateSignupError(error) {
+    const message=[error?.message,error?.code,error?.details,error?.hint].filter(Boolean).join(' ').toLowerCase();
+    return /already registered|already exists|duplicate key|users_email_partial_key|database error saving user/.test(message);
+  }
   function imageTag(url,alt,cls='') {
     if(!url) return '<div class="order-thumb thumb-placeholder">▧</div>';
     return '<img class="order-thumb '+cls+'" src="'+escapeHtml(url)+'" alt="'+escapeHtml(alt||'Producto')+'" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'order-thumb thumb-placeholder\',textContent:\'▧\'}))">';
@@ -471,22 +493,126 @@
     }
   }
   async function onRegister(e) {
-    e.preventDefault();const fd=new FormData(e.currentTarget);
-    const {data,error}=await state.db.auth.signUp({email:fd.get('email'),password:fd.get('password'),options:{emailRedirectTo:location.href,data:{full_name:fd.get('full_name').trim(),phone:fd.get('phone').trim(),restaurant_name:fd.get('company')?.trim()||null}}});
-    if(error){dbError(error,'No se pudo crear la cuenta.');return;}
-    if(data.session){state.user=data.user;if(new URLSearchParams(location.search).has('invite')){notify('Cuenta creada. Vinculando invitación de repartidor…');await handleAuthenticatedUser(data.user);return;}const {error:companyError}=await state.db.rpc('create_company',{p_name:fd.get('company').trim(),p_full_name:fd.get('full_name').trim(),p_phone:fd.get('phone').trim()||null});if(companyError){dbError(companyError);return;}notify('Cuenta y restaurante creados.');await handleAuthenticatedUser(data.user);}
-    else {notify('Cuenta creada. Confirmá tu correo y luego iniciá sesión para terminar la configuración.');showAuth('login');}
+    e.preventDefault();
+    const form=e.currentTarget;
+    if(form.dataset.busy==='true') return;
+
+    const fd=new FormData(form);
+    const email=String(fd.get('email')||'').trim().toLowerCase();
+    const fullName=String(fd.get('full_name')||'').trim();
+    const companyName=String(fd.get('company')||'').trim();
+    const phone=String(fd.get('phone')||'').trim();
+
+    setFormBusy(form,true,'Creando cuenta...');
+    try {
+      const {data,error}=await state.db.auth.signUp({
+        email,
+        password:fd.get('password'),
+        options:{
+          emailRedirectTo:location.href,
+          data:{full_name:fullName,phone,restaurant_name:companyName||null}
+        }
+      });
+
+      if(error) {
+        if(isDuplicateSignupError(error)) {
+          showAuth('login');
+          $('#loginForm').elements.email.value=email;
+          notify('Este correo ya tiene un registro iniciado o una cuenta existente. Iniciá sesión; si todavía no confirmaste el correo, usá «Reenviar confirmación».',true);
+          return;
+        }
+        dbError(error,'No se pudo crear la cuenta. Revisá los datos e intentá nuevamente.');
+        return;
+      }
+
+      // Supabase puede devolver una identidad vacía al proteger la existencia
+      // de una dirección que ya está registrada.
+      if(data?.user && Array.isArray(data.user.identities) && data.user.identities.length===0) {
+        showAuth('login');
+        $('#loginForm').elements.email.value=email;
+        notify('No se pudo iniciar un registro nuevo con ese correo. Iniciá sesión o reenviá la confirmación si el alta estaba pendiente.',true);
+        return;
+      }
+
+      if(data.session) {
+        state.user=data.user;
+        if(new URLSearchParams(location.search).has('invite')) {
+          notify('Cuenta creada. Vinculando invitación de repartidor…');
+          await handleAuthenticatedUser(data.user);
+          return;
+        }
+        const {error:companyError}=await state.db.rpc('create_company',{
+          p_name:companyName,p_full_name:fullName,p_phone:phone||null
+        });
+        if(companyError) {
+          // La cuenta ya existe: conservar la sesión y permitir completar
+          // la configuración desde el onboarding sin volver a registrarse.
+          try { await handleAuthenticatedUser(data.user); }
+          catch(loadError) { dbError(loadError,'La cuenta se creó, pero falta configurar el restaurante. Volvé a ingresar para continuar.'); }
+          return;
+        }
+        notify('Cuenta y restaurante creados.');
+        await handleAuthenticatedUser(data.user);
+      } else {
+        showAuth('login');
+        $('#loginForm').elements.email.value=email;
+        notify('Cuenta creada. Confirmá tu correo desde el mensaje que te enviamos y luego iniciá sesión para configurar tu restaurante.');
+      }
+    } catch(error) {
+      dbError(error,'No se pudo completar el registro. Verificá tu conexión e intentá nuevamente.');
+    } finally {
+      setFormBusy(form,false);
+    }
   }
   async function onLogin(e) {
-    e.preventDefault();const fd=new FormData(e.currentTarget);
-    const {data,error}=await state.db.auth.signInWithPassword({email:fd.get('email'),password:fd.get('password')});
-    if(error){dbError(error,'No se pudo iniciar sesión.');return;}
-    try{await handleAuthenticatedUser(data.user);}catch(err){dbError(err,'No se pudo cargar el espacio de trabajo.');}
+    e.preventDefault();
+    const form=e.currentTarget;
+    if(form.dataset.busy==='true') return;
+    const fd=new FormData(form);
+    const email=String(fd.get('email')||'').trim().toLowerCase();
+    setFormBusy(form,true,'Ingresando...');
+    try {
+      const {data,error}=await state.db.auth.signInWithPassword({email,password:fd.get('password')});
+      if(error) {
+        const code=String(error.code||'').toLowerCase();
+        if(code==='email_not_confirmed' || /email not confirmed/i.test(error.message||'')) {
+          notify('Tu correo todavía no está confirmado. Usá «Reenviar confirmación» y revisá tu bandeja de entrada.',true);
+          return;
+        }
+        if(code==='invalid_credentials' || /invalid login credentials/i.test(error.message||'')) {
+          notify('El correo o la contraseña no son correctos.',true);
+          return;
+        }
+        dbError(error,'No se pudo iniciar sesión.');
+        return;
+      }
+      await handleAuthenticatedUser(data.user);
+    } catch(error) {
+      dbError(error,'No se pudo cargar tu espacio de trabajo.');
+    } finally {
+      setFormBusy(form,false);
+    }
   }
   async function onOnboarding(e) {
-    e.preventDefault();const fd=new FormData(e.currentTarget);
-    const {error}=await state.db.rpc('create_company',{p_name:fd.get('company').trim(),p_full_name:fd.get('full_name').trim(),p_phone:fd.get('phone').trim()||null});
-    if(error){dbError(error);return;}notify('Restaurante configurado.');await loadWorkspace();
+    e.preventDefault();
+    const form=e.currentTarget;
+    if(form.dataset.busy==='true') return;
+    const fd=new FormData(form);
+    setFormBusy(form,true,'Configurando restaurante...');
+    try {
+      const {error}=await state.db.rpc('create_company',{
+        p_name:String(fd.get('company')||'').trim(),
+        p_full_name:String(fd.get('full_name')||'').trim(),
+        p_phone:String(fd.get('phone')||'').trim()||null
+      });
+      if(error) { dbError(error,'No se pudo configurar el restaurante.'); return; }
+      notify('Restaurante configurado.');
+      await loadWorkspace();
+    } catch(error) {
+      dbError(error,'No se pudo configurar el restaurante. Revisá los datos e intentá nuevamente.');
+    } finally {
+      setFormBusy(form,false);
+    }
   }
   async function signOut() {
     if(state.channel) await state.db.removeChannel(state.channel);
@@ -506,6 +632,28 @@
     $$('#authScreen [data-auth-tab]').forEach(b=>b.addEventListener('click',()=>showAuth(b.dataset.authTab)));
     $('#loginForm').addEventListener('submit',onLogin);$('#registerForm').addEventListener('submit',onRegister);$('#onboardingForm').addEventListener('submit',onOnboarding);
     $('#forgotPassword').addEventListener('click',async()=>{const email=$('#loginForm').elements.email.value.trim();if(!email){notify('Ingresá tu correo electrónico primero.',true);return;}const {error}=await state.db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)dbError(error);else notify('Te enviamos un enlace para restablecer la contraseña.');});
+    $('#resendConfirmation').addEventListener('click',async()=>{
+      const email=$('#loginForm').elements.email.value.trim().toLowerCase();
+      if(!email){notify('Ingresá tu correo electrónico para reenviar la confirmación.',true);return;}
+      const button=$('#resendConfirmation');
+      if(button.disabled)return;
+      button.disabled=true;button.textContent='Enviando...';
+      try {
+        const {error}=await state.db.auth.resend({type:'signup',email,options:{emailRedirectTo:location.href}});
+        if(error) {
+          const message=String(error.message||'').toLowerCase();
+          if(/already confirmed|confirmed|not found|rate limit/i.test(message)) {
+            notify('No se pudo reenviar el mensaje. Si el correo ya está confirmado, iniciá sesión; si no, esperá un momento y volvé a intentarlo.',true);
+          } else dbError(error,'No se pudo reenviar el correo de confirmación.');
+        } else {
+          notify('Si hay un registro pendiente para ese correo, enviamos una nueva confirmación. Revisá también Spam.');
+        }
+      } catch(error) {
+        dbError(error,'No se pudo reenviar el correo de confirmación.');
+      } finally {
+        button.disabled=false;button.textContent='Reenviar confirmación';
+      }
+    });
     $('#logoutButton').addEventListener('click',signOut);$('#logoutOnboarding').addEventListener('click',signOut);$('#driverLogout').addEventListener('click',signOut);
     $('#menuToggle').addEventListener('click',()=>{$('#sidebar').classList.add('open');$('#mobileBackdrop').classList.add('open')});$('#mobileBackdrop').addEventListener('click',()=>{$('#sidebar').classList.remove('open');$('#mobileBackdrop').classList.remove('open')});
     $('#mainNav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)changeView(b.dataset.view)});
