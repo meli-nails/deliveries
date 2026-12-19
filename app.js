@@ -21,7 +21,7 @@
   const statusLabels = {received:'Recibido',preparing:'Preparando',ready:'Listo para asignar',assigned:'Asignado',picked_up:'Retirado',on_the_way:'En camino',delivered:'Entregado',failed:'Fallido',cancelled:'Cancelado'};
   const roleLabels = {owner:'Propietario',admin:'Administrador',manager:'Gerente',operator:'Operador',dispatcher:'Despachador',cashier:'Caja',driver:'Repartidor'};
   const activeAssignment = ['assigned','accepted','picked_up','on_the_way'];
-  const state = {db:null,user:null,company:null,membership:null,branch:null,memberships:[],orders:[],products:[],drivers:[],customers:[],assignments:[],locations:[],events:[],cash:[],currentView:'dashboard',map:null,dashboardMap:null,mapMarkers:[],channel:null,driver:null,watchId:null,lastGpsSent:0,modal:null,orderPickerMap:null,orderPickerMarker:null};
+  const state = {db:null,user:null,company:null,membership:null,branch:null,memberships:[],orders:[],products:[],drivers:[],customers:[],assignments:[],locations:[],events:[],cash:[],currentView:'dashboard',map:null,dashboardMap:null,mapMarkers:[],currentLocation:null,locationRequested:false,channel:null,driver:null,watchId:null,lastGpsSent:0,modal:null,orderPickerMap:null,orderPickerMarker:null};
 
   function notify(message, error=false) {
     toastEl.textContent=message; toastEl.classList.add('show');
@@ -283,7 +283,7 @@
     let map=elementId==='operationsMap'?state.map:state.dashboardMap;
     if(!map) {
       map=L.map(elementId,{scrollWheelZoom:large,preferCanvas:true}).setView([-26.8241,-65.2226],12);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}{r}.png?key=cb1_5sqw_1_1f4c1908b77c76306558619b',{
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{
         maxZoom:20,
         subdomains:'abcd',
         attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
@@ -308,7 +308,33 @@
       }).addTo(map).bindPopup('<b>'+escapeHtml(driver.full_name)+'</b><br>GPS: '+dateFmt(l.recorded_at));
       state.mapMarkers[elementId].push(marker);pts.push([l.latitude,l.longitude]);
     });
+    if(state.currentLocation){
+      const here=state.currentLocation;
+      const accuracy=L.circle([here.latitude,here.longitude],{
+        radius:Math.min(Math.max(here.accuracy||35,20),250),
+        color:'#1688e8',weight:1,opacity:.45,fillColor:'#1688e8',fillOpacity:.10,interactive:false
+      }).addTo(map);
+      const myMarker=L.circleMarker([here.latitude,here.longitude],{
+        radius:8,color:'#ffffff',weight:3,fillColor:'#0879d1',fillOpacity:1
+      }).addTo(map).bindPopup('<b>Tu ubicación</b><br>Posición actual de este dispositivo');
+      state.mapMarkers[elementId].push(accuracy,myMarker);
+      pts.push([here.latitude,here.longitude]);
+    }
     if(pts.length) map.fitBounds(pts,{padding:[24,24],maxZoom:14});
+    if(!state.locationRequested && navigator.geolocation){
+      state.locationRequested=true;
+      navigator.geolocation.getCurrentPosition(position=>{
+        state.currentLocation={
+          latitude:position.coords.latitude,
+          longitude:position.coords.longitude,
+          accuracy:position.coords.accuracy
+        };
+        if(state.map)initMap('operationsMap',true);
+        if(state.dashboardMap)initMap('dashboardMap',false);
+      },()=>{},{
+        enableHighAccuracy:true,maximumAge:60000,timeout:12000
+      });
+    }
   }
   async function sharePublicOrderLink() {
     const button=$('#shareOrderLinkButton');
