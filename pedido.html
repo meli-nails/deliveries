@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#003785"><title>Hacé tu pedido | Delibery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="./styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="./supabase-config.js"></script><script defer src="./public-order.js"></script>
+</head>
+<body class="public-order-body">
+<div id="publicOrderToast" class="public-order-toast" role="status" aria-live="polite"></div>
+<main class="public-order-shell">
+  <header class="public-order-header"><div class="brand"><span class="brand-mark">D</span><span><b>delibery</b><small>Pedido online</small></span></div><span class="secure-label">Pedido seguro</span></header>
+  <section id="publicOrderLoading" class="public-order-state"><div class="loading-spinner"></div><h1>Cargando menú…</h1><p>Estamos preparando el menú del negocio.</p></section>
+  <section id="publicOrderUnavailable" class="public-order-state hidden"><div class="public-state-icon">!</div><h1>Este enlace no está disponible</h1><p>Pedile al negocio que te comparta un enlace actualizado.</p></section>
+  <section id="publicOrderSuccess" class="public-order-state hidden"><div class="success-mark">✓</div><span class="eyebrow">SOLICITUD ENVIADA</span><h1>Recibimos tu pedido</h1><p id="publicOrderSuccessText">El negocio revisará tu solicitud y se comunicará con vos para confirmarla.</p><div class="success-next-step">Tu pedido todavía debe ser confirmado por el negocio.</div></section>
+  <div id="publicOrderContent" class="hidden">
+    <section class="public-order-intro"><span class="eyebrow">MENÚ ONLINE</span><h1>Pedí en <span id="publicCompanyName">nuestro negocio</span></h1><p id="publicBranchName"></p><p>Elegí tus productos, completá tus datos y enviá tu solicitud.</p></section>
+    <div class="public-order-layout">
+      <section class="public-menu-panel"><div class="public-section-heading"><div><h2>Menú</h2><p>Productos disponibles</p></div></div><div id="publicProductGrid" class="public-product-grid"></div></section>
+      <aside class="public-cart-panel"><div class="public-section-heading"><div><h2>Tu pedido</h2><p id="publicCartCount">Todavía no agregaste productos</p></div></div><div id="publicCartItems" class="public-cart-items"><div class="empty-state">Elegí productos del menú para comenzar.</div></div><div class="public-cart-total"><span>Subtotal</span><strong id="publicCartTotal">$0</strong></div>
+      <form id="publicOrderForm" class="public-order-form">
+        <h2>Datos para la entrega</h2>
+        <label>Nombre y apellido<input name="customer_name" required minlength="2" maxlength="120" autocomplete="name" placeholder="Tu nombre"></label>
+        <label>Teléfono / WhatsApp<input name="customer_phone" type="tel" inputmode="tel" required minlength="8" maxlength="25" autocomplete="tel" placeholder="381 000 0000"></label>
+        <label>Dirección y altura<input name="address" required minlength="4" maxlength="200" autocomplete="street-address" placeholder="Calle y número"></label>
+        <div class="public-form-grid"><label>Barrio<input name="neighborhood" maxlength="120" placeholder="Tu barrio"></label><label>Localidad<input name="locality" required maxlength="120" value="San Miguel de Tucumán"></label></div>
+        <label>Referencias<textarea name="references" rows="2" maxlength="300" placeholder="Entre calles, color de puerta, piso…"></textarea></label>
+        <div class="public-location-box"><div><b>Ubicación en el mapa (opcional)</b><small>Marcá el punto de entrega para ayudar al repartidor.</small></div><button type="button" id="publicUseLocation" class="btn quiet small">Usar mi ubicación</button><div id="publicOrderMap" class="public-order-map"></div><small id="publicLocationStatus">Podés tocar el mapa para marcar la ubicación.</small></div>
+        <label>Forma de pago<select name="payment_method"><option value="cash">Efectivo</option><option value="transfer">Transferencia</option><option value="card">Tarjeta</option><option value="other">A coordinar</option></select></label>
+        <label>Observaciones<textarea name="notes" rows="2" maxlength="500" placeholder="Aclaraciones sobre tu pedido…"></textarea></label>
+        <button id="publicSubmitOrder" class="btn primary wide" type="submit">Enviar solicitud de pedido</button><p class="public-order-disclaimer">El negocio revisará el pedido y confirmará el total final y la disponibilidad antes de prepararlo.</p>
+      </form></aside>
+    </div>
+  </div>
+  <footer class="public-order-footer">Servicio de pedidos online · Delibery</footer>
+</main>
+</body></html>
