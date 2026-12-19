@@ -390,3 +390,15 @@ td strong{color:#112a49}td small{color:#8291a4}tr:last-child td{border-bottom:0}
 .orders-toolbar-actions{grid-template-columns:1fr}
 .section-toolbar h2{font-size:18px}
 }
+
+
+/* Professional icon system: inline SVG only, no emoji or text-symbol icons. */
+.nav-item .nav-icon{width:20px;height:20px;flex:none;display:grid;place-items:center;color:#8fa7c3}
+.nav-item .nav-icon svg,.menu-toggle svg,.sidebar-bottom button svg,.heading-icon svg,.success-mark svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active .nav-icon{color:#0879d1}
+.menu-toggle{display:grid;place-items:center}.menu-toggle svg{width:27px;height:27px}
+.sidebar-bottom button{width:30px;height:30px;display:grid;place-items:center}
+.sidebar-bottom button svg{width:18px;height:18px}
+.heading-icon svg{width:17px;height:17px}
+.success-mark{display:grid;place-items:center}.success-mark svg{width:26px;height:26px;color:#168b66}
+@media(max-width:720px){.menu-toggle svg{width:27px;height:27px}.nav-item .nav-icon{width:19px;height:19px}}
