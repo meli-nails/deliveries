@@ -174,10 +174,10 @@
     const today=new Date(); today.setHours(0,0,0,0);
     const todays=state.orders.filter(o=>new Date(o.created_at)>=today);
     const icons={
-      bag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8zM9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
-      scooter:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="19" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 18h7l3-7h3l2 7M10 11h5M13 8h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      bag:'<img class="stat-art" src="Asset/Polish_20261219_152550271.png" alt="">',
+      clock:'<img class="stat-art" src="Asset/Polish_20261219_154029299.png" alt="">',
+      scooter:'<img class="stat-art" src="Asset/Polish_20261219_153609259.png" alt="">',
+      check:'<img class="stat-art" src="Asset/Polish_20261219_154657724.png" alt="">'
     };
     const sparkline='<svg class="stat-sparkline" viewBox="0 0 74 30" aria-hidden="true"><path d="M2 26 13 18 22 21 31 10 40 14 50 5 59 8 72 1" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const stats=[
