@@ -582,3 +582,40 @@ td strong{color:#112a49}td small{color:#8291a4}tr:last-child td{border-bottom:0}
 }
 .sidebar-bottom #logoutButton img{display:block;width:100%;height:100%;object-fit:contain}
 .sidebar-bottom #logoutButton:focus-visible{outline:2px solid #72c9ff;outline-offset:3px;border-radius:7px}
+
+
+/* Light authentication experience: clean white surfaces with Delivery blue accents. */
+.auth-screen{
+  background:linear-gradient(145deg,#f4f8fc 0%,#eaf1f8 100%)!important;
+  color:#17324f!important;
+}
+.auth-card{
+  background:#fff!important;border:1px solid #e1eaf3!important;
+  box-shadow:0 22px 65px rgba(21,53,86,.12)!important;
+  color:#17324f!important;
+}
+.auth-brand .brand b{color:#17324f!important}
+.auth-brand .brand small{color:#71839a!important}
+.auth-intro h1{color:#142f4d!important}
+.auth-intro p{color:#64788e!important}
+.auth-screen .eyebrow{color:#1479c9!important}
+.auth-tabs{background:#edf3f8!important;border:1px solid #e1eaf2}
+.auth-tabs button{color:#5f7287!important}
+.auth-tabs button.active{background:linear-gradient(120deg,#2196f3,#1465bb)!important;color:#fff!important;box-shadow:0 4px 12px rgba(33,150,243,.18)}
+.auth-form label{color:#304b67!important}
+.auth-form input{
+  background:#fff!important;color:#17324f!important;
+  border:1px solid #cfdae6!important;
+  box-shadow:inset 0 1px 2px rgba(20,47,77,.03)
+}
+.auth-form input::placeholder{color:#9aa9b8!important}
+.auth-form input:focus{border-color:#2196f3!important;outline:3px solid rgba(33,150,243,.12)!important}
+.auth-foot,.fine-print{color:#788a9d!important}
+.auth-screen .text-button{color:#126eb6!important}
+.auth-screen .text-button:hover{text-decoration:underline}
+@media(max-width:520px){
+  .auth-screen{padding:18px 14px!important}
+  .auth-card{padding:25px 21px!important;border-radius:20px!important}
+  .auth-brand{margin-bottom:26px}
+  .auth-intro h1{font-size:25px}
+}
