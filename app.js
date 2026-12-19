@@ -301,10 +301,27 @@
   async function sharePublicOrderLink() {
     const button=$('#shareOrderLinkButton');
     if(button?.disabled)return;
+    if(!state.db||!state.user||!state.company){
+      notify('La sesión del administrador no está lista. Cerrá sesión e ingresá nuevamente.',true);
+      return;
+    }
     if(button){button.disabled=true;button.textContent='Generando...';}
+    openModal('Preparando enlace de pedidos',`
+      <div class="public-link-result">
+        <p>Estamos generando el enlace seguro para que tus clientes puedan hacer pedidos.</p>
+        <p class="muted">Esto puede tardar unos segundos.</p>
+      </div>`);
     try {
-      const {data,error}=await state.db.rpc('create_public_order_link',{p_branch_id:state.branch?.id});
+      let branch=state.branch;
+      if(!branch?.id){
+        const {data,error}=await state.db.from('branches').select('id').eq('company_id',state.company.id).eq('is_active',true).order('created_at').limit(1).maybeSingle();
+        if(error)throw error;
+        branch=data;
+      }
+      if(!branch?.id)throw new Error('Tu empresa todavía no tiene una sucursal activa. Creá o activá una sucursal en Configuración antes de compartir el enlace.');
+      const {data,error}=await state.db.rpc('create_public_order_link',{p_branch_id:branch.id});
       if(error)throw error;
+      if(typeof data!=='string'||!data.trim())throw new Error('Supabase no devolvió un token válido para el enlace.');
       const url=new URL('pedido.html',window.location.href);
       url.searchParams.set('token',data);
       const link=url.toString();
@@ -325,8 +342,18 @@
         try { await navigator.clipboard.writeText(link); notify('Enlace copiado.'); }
         catch { input.focus();input.select();document.execCommand('copy');notify('Enlace copiado.'); }
       });
-    } catch(error) { dbError(error,'No se pudo generar el enlace de pedidos.'); }
-    finally { if(button){button.disabled=false;button.textContent='Compartir enlace';} }
+    } catch(error) {
+      console.error('Error al generar enlace público:',error);
+      const message=error?.message||'No se pudo generar el enlace de pedidos.';
+      openModal('No se pudo generar el enlace',`
+        <div class="public-link-result">
+          <p class="error-text">${escapeHtml(message)}</p>
+          <p>Revisá el mensaje y volvé a intentarlo. No se envió ningún enlace.</p>
+          <div class="form-actions"><button type="button" class="btn primary" data-close-modal>Entendido</button></div>
+        </div>`);
+    } finally {
+      if(button){button.disabled=false;button.textContent='Compartir enlace';}
+    }
   }
   function modalOrder() {
     if(!state.branch){notify('La sucursal principal no está configurada.',true);return;}
