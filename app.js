@@ -165,6 +165,7 @@
     renderDashboard(); renderOrders(); renderProducts(); renderDrivers(); renderCustomers(); renderHistory(); renderCash(); renderReports();
     const pending=state.orders.filter(o=>['received','preparing','ready'].includes(o.status)).length;
     $('#pendingBadge').textContent=pending; $('#pendingBadge').classList.toggle('hidden',pending===0);
+    const mobilePending=$('#mobilePendingBadge'); if(mobilePending){mobilePending.textContent=pending>9?'9+':pending;mobilePending.classList.toggle('hidden',pending===0);}
     if(state.currentView==='map') initMap('operationsMap',true);
     if(state.currentView==='dashboard') initMap('dashboardMap',false);
   }
@@ -172,16 +173,27 @@
     const count=status=>state.orders.filter(o=>o.status===status).length;
     const today=new Date(); today.setHours(0,0,0,0);
     const todays=state.orders.filter(o=>new Date(o.created_at)>=today);
+    const icons={
+      bag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8zM9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+      scooter:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="19" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 18h7l3-7h3l2 7M10 11h5M13 8h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    };
+    const sparkline='<svg class="stat-sparkline" viewBox="0 0 74 30" aria-hidden="true"><path d="M2 26 13 18 22 21 31 10 40 14 50 5 59 8 72 1" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const stats=[
-      ['Pedidos de hoy',todays.length,'▤','Registrados en el día'],
-      ['Pendientes',count('received')+count('preparing'),'◷','Requieren preparación'],
-      ['En camino',count('on_the_way')+count('picked_up'),'⌖','Pedidos con repartidor'],
-      ['Entregados',count('delivered'),'✓','Entregas completadas']
+      {label:'Pedidos de hoy',value:todays.length,note:'Registrados hoy',icon:icons.bag,tone:'blue'},
+      {label:'Pendientes',value:count('received')+count('preparing'),note:'En espera',icon:icons.clock,tone:'sky'},
+      {label:'En camino',value:count('on_the_way')+count('picked_up'),note:'En reparto',icon:icons.scooter,tone:'mint'},
+      {label:'Entregados',value:count('delivered'),note:'Completados',icon:icons.check,tone:'teal'}
     ];
-    $('#dashboardStats').innerHTML=stats.map(s=>'<div class="stat-card"><div class="stat-top">'+s[0]+'<span class="stat-icon">'+s[2]+'</span></div><div class="stat-value">'+s[1]+'</div><div class="stat-foot">'+s[3]+'</div></div>').join('');
-    const latest=state.orders.slice(0,5);
+    $('#dashboardStats').innerHTML=stats.map(s=>'<article class="stat-card metric-'+s.tone+'"><span class="stat-icon">'+s.icon+'</span><div class="stat-copy"><div class="stat-top">'+s.label+'</div><div class="stat-value">'+s.value+'</div><div class="stat-foot">'+s.note+'</div></div>'+sparkline+'</article>').join('');
+    const latest=state.orders.slice(0,3);
     $('#recentOrders').innerHTML=latest.length?latest.map(o=>{
-      const item=o.order_items?.[0]; return '<div class="recent-order">'+(item?.image_url?imageTag(item.image_url,item.product_name):'<div class="order-thumb thumb-placeholder">▧</div>')+'<div><b>#'+o.order_number+' · '+escapeHtml(o.customer_name)+'</b><small>'+escapeHtml(item?.product_name||'Pedido')+' · '+escapeHtml(o.neighborhood||o.locality||'')+'</small></div><div class="recent-price">'+money(o.total)+'<br><span class="status-pill '+o.status+'">'+statusLabels[o.status]+'</span></div></div>'
+      const item=o.order_items?.[0];
+      const created=new Date(o.created_at);
+      const time=Number.isNaN(created.getTime())?'—':new Intl.DateTimeFormat('es-AR',{hour:'2-digit',minute:'2-digit'}).format(created);
+      const thumbnail=item?.image_url?imageTag(item.image_url,item.product_name):'<div class="order-thumb thumb-placeholder">▧</div>';
+      return '<div class="recent-order">'+thumbnail+'<div class="recent-order-info"><b>#'+escapeHtml(o.order_number)+' <span>· '+time+'</span></b><small>'+escapeHtml(o.customer_name||'Cliente')+'</small></div><span class="status-pill '+escapeHtml(o.status)+'">'+escapeHtml(statusLabels[o.status]||'Sin estado')+'</span><div class="recent-price">'+money(o.total)+'</div></div>';
     }).join(''):'<div class="empty-state">Todavía no hay pedidos registrados.</div>';
     $('#driverPreview').innerHTML=state.drivers.length?state.drivers.slice(0,5).map(driverLine).join(''):'<div class="empty-state">Agregá repartidores para empezar a organizar el equipo.</div>';
     const states=['received','preparing','ready','assigned','on_the_way','delivered','failed'];
@@ -793,6 +805,7 @@
     $('#logoutButton').addEventListener('click',signOut);$('#logoutOnboarding').addEventListener('click',signOut);$('#driverLogout').addEventListener('click',signOut);
     $('#menuToggle').addEventListener('click',()=>{$('#sidebar').classList.add('open');$('#mobileBackdrop').classList.add('open')});$('#mobileBackdrop').addEventListener('click',()=>{$('#sidebar').classList.remove('open');$('#mobileBackdrop').classList.remove('open')});
     $('#mainNav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)changeView(b.dataset.view)});
+    $('#mobileNav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)changeView(b.dataset.view)});
     document.addEventListener('click',e=>{
       const go=e.target.closest('[data-go]');if(go)changeView(go.dataset.go);
       const close=e.target.closest('[data-close-modal]');if(close)closeModal();
@@ -803,6 +816,7 @@
       }
       const action=e.target.closest('[data-action]');if(!action)return;
       const {id}=action.dataset;
+      if(action.dataset.action==='quick-order')modalOrder();
       if(action.dataset.action==='status')transitionOrder(id,action.dataset.status);
       if(action.dataset.action==='assign'){const o=state.orders.find(x=>x.id===id);if(o)modalAssign(o);}
       if(action.dataset.action==='details'){const o=state.orders.find(x=>x.id===id);if(o)modalOrderDetails(o);}
