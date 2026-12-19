@@ -291,7 +291,7 @@
 
 /* Delibery design system — consistent visual language across every module. */
 :root{--brand-navy:#071d3b;--brand-blue:#0879d1;--brand-blue-dark:#075aa5;--brand-sky:#e5f3ff;--surface:#fff;--surface-soft:#f5f9fd;--ink:#102746;--ink-muted:#6d8098;--line:#e5edf5;--display:"Manrope",sans-serif}
-body{background:linear-gradient(180deg,#061a35 0%,#082951 58%,#061a35 100%);color:var(--ink)}
+body{background:linear-gradient(180deg,#0b2d59 0%,#104477 52%,#0a2b54 100%);color:var(--ink)}
 .main-content,.view{color:var(--ink)}
 .section-toolbar{align-items:center;margin:3px 0 17px;padding:0 2px}
 .section-toolbar>div:first-child{min-width:0}
