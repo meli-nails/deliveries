@@ -88,12 +88,12 @@
     $('#authScreen').classList.add('hidden'); $('#onboardingScreen').classList.add('hidden'); $('#driverScreen').classList.add('hidden'); $('#appShell').classList.remove('hidden');
   }
   function openModal(title,html) {
-    state.modal=title; $('#modalTitle').textContent=title; $('#modalContent').innerHTML=html; $('#modalLayer').classList.remove('hidden');
+    state.modal=title; $('#modalTitle').textContent=title; $('#modalContent').innerHTML=html; $('#modalCard').classList.toggle('order-detail-modal',/^Pedido #/.test(title)); $('#modalLayer').classList.remove('hidden');
     $('#modalCard').scrollTop=0;
   }
   function closeModal() {
     if(state.orderPickerMap){state.orderPickerMap.remove();state.orderPickerMap=null;state.orderPickerMarker=null;}
-    $('#modalLayer').classList.add('hidden'); $('#modalContent').innerHTML=''; state.modal=null;
+    $('#modalLayer').classList.add('hidden'); $('#modalCard').classList.remove('order-detail-modal'); $('#modalContent').innerHTML=''; state.modal=null;
   }
   function changeView(view) {
     state.currentView=view;
