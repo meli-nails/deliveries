@@ -586,7 +586,7 @@ td strong{color:#112a49}td small{color:#8291a4}tr:last-child td{border-bottom:0}
 
 /* Light authentication experience: clean white surfaces with Delivery blue accents. */
 .auth-screen{
-  background:linear-gradient(145deg,#f4f8fc 0%,#eaf1f8 100%)!important;
+  background:radial-gradient(ellipse at 50% 0,#003785,transparent 60%),var(--bg)!important;
   color:#17324f!important;
 }
 .auth-card{
