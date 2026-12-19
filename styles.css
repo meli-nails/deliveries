@@ -393,3 +393,56 @@ td strong{color:#112a49}td small{color:#8291a4}tr:last-child td{border-bottom:0}
 .leaflet-control-attribution a{color:#075fae!important}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff!important;color:#17324f!important}
 .leaflet-popup-content{font-family:var(--font);font-size:11px;line-height:1.5}
+
+
+/* Sidebar navigation — visual reference: deep navy, large white icons, vivid active pill. */
+.app-shell{grid-template-columns:310px minmax(0,1fr)}
+.sidebar{
+  padding:25px 18px 18px;
+  background:linear-gradient(180deg,#061b40 0%,#031536 100%);
+  border-right:1px solid #12396c;
+}
+.sidebar>.brand{padding:1px 8px 23px}
+.sidebar-company{background:#09234a;border:1px solid #173e70;border-radius:15px}
+#mainNav{display:flex;flex-direction:column;gap:7px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#1d4d83 transparent}
+#mainNav .nav-label{color:#7899c0;padding:13px 13px 8px;font-size:9px;letter-spacing:1.7px}
+#mainNav .nav-item{
+  min-height:65px;margin:0;padding:10px 15px;gap:20px;
+  border:0;border-radius:20px;background:transparent;color:#f3f8ff;
+  font-family:"Caveat","DM Sans",sans-serif;font-size:25px;font-weight:600;
+  letter-spacing:.1px;box-shadow:none;transition:background .16s ease,transform .16s ease;
+}
+#mainNav .nav-item .nav-icon{
+  width:42px;height:42px;color:#eaf5ff;flex:none;
+}
+#mainNav .nav-item .nav-icon svg{width:100%;height:100%;stroke-width:2.35}
+#mainNav .nav-item:hover{background:#0b3265;color:#fff;transform:translateX(2px)}
+#mainNav .nav-item.active{
+  color:#fff;background:linear-gradient(110deg,#0879e8 0%,#1679e5 100%);
+  box-shadow:0 8px 22px #006be64a,inset 0 1px 0 #ffffff24;
+}
+#mainNav .nav-item.active .nav-icon{color:#fff}
+#mainNav .nav-item .nav-badge{font-family:"DM Sans",sans-serif}
+.sidebar-bottom{background:#08234a;border-color:#173e70}
+.sidebar-bottom b{color:#f4f8ff}
+.sidebar-bottom small{color:#9db8d8}
+.sidebar-bottom button{color:#dcecff}
+@media(max-width:1100px) and (min-width:721px){
+  .app-shell{grid-template-columns:285px minmax(0,1fr)}
+  .sidebar{padding-left:14px;padding-right:14px}
+  #mainNav .nav-item{font-size:23px;gap:16px}
+}
+@media(max-width:720px){
+  .sidebar{
+    left:-min(398px,92vw);width:min(398px,92vw);
+    padding:27px 19px 18px;
+    background:linear-gradient(180deg,#061b40 0%,#031536 100%);
+    border-right:1px solid #174477;
+  }
+  .sidebar.open{left:0}
+  #mainNav{gap:8px}
+  #mainNav .nav-label{padding:10px 13px 5px}
+  #mainNav .nav-item{min-height:70px;padding:10px 14px;gap:22px;font-size:28px;border-radius:21px}
+  #mainNav .nav-item .nav-icon{width:46px;height:46px}
+  .sidebar-company{margin-bottom:10px}
+}
