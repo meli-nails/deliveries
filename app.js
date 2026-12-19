@@ -625,7 +625,7 @@
       $('#companySettingsForm').elements.phone.value=state.company.phone||'';
       $('#companySettingsForm').elements.email.value=state.company.email||'';
       $('#companySettingsForm').elements.timezone.value=state.company.timezone||'America/Argentina/Tucuman';
-      $('#accountInfo').innerHTML='<b>Correo:</b> '+escapeHtml(user.email)+'<br><b>Rol:</b> '+escapeHtml(roleLabels[state.membership.role])+'<br><b>Plan:</b> '+escapeHtml(state.company.plan_key)+'<br><b>ID del espacio:</b> '+escapeHtml(state.company.id);
+      $('#accountInfo').innerHTML='<b>Correo:</b> '+escapeHtml(user.email)+'<br><b>Rol:</b> '+escapeHtml(roleLabels[state.membership.role])+'<br><b>Servicio:</b> Delibery Completo<br><b>ID del espacio:</b> '+escapeHtml(state.company.id);
     }
   }
   async function onRegister(e) {

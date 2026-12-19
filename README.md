@@ -60,7 +60,7 @@ Las migraciones ya se aplicaron al proyecto conectado. Los archivos versionados 
 - `20261219162044_protect_plan_changes_and_driver_invites.sql`
 - `20261219162224_protect_plan_changes_and_driver_invites_repeat.sql`
 
-La última migración se aplicó dos veces de forma idempotente; el segundo archivo representa esa repetición en el historial remoto. No ejecutar las migraciones nuevamente contra la base actual sin verificar primero su historial.
+La migración `20261219162224_protect_plan_changes_and_driver_invites_repeat.sql` repite de forma idempotente una protección anterior por el historial de despliegue. La migración `20261219185000_unify_delibery_complete_service.sql` elimina la columna de planes y su trigger asociado. No ejecutar migraciones antiguas nuevamente contra la base actual sin verificar primero su historial.
 
 ## Estado de esta entrega y tareas de producción pendientes
 
