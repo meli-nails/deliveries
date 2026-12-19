@@ -402,3 +402,14 @@ td strong{color:#112a49}td small{color:#8291a4}tr:last-child td{border-bottom:0}
 .heading-icon svg{width:17px;height:17px}
 .success-mark{display:grid;place-items:center}.success-mark svg{width:26px;height:26px;color:#168b66}
 @media(max-width:720px){.menu-toggle svg{width:27px;height:27px}.nav-item .nav-icon{width:19px;height:19px}}
+
+
+/* More detailed street map: keep the CARTO Voyager greens and land-use colors. */
+.leaflet-tile-pane{filter:none!important}
+.leaflet-container{background:#e8efe8!important}
+.leaflet-control-attribution{font-size:8px!important}
+.leaflet-control-zoom a{background:#fff!important;color:#17324f!important;border-color:#d5e0e9!important}
+.leaflet-control-attribution{background:rgba(255,255,255,.9)!important;color:#52677c!important}
+.leaflet-control-attribution a{color:#075fae!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff!important;color:#17324f!important}
+.leaflet-popup-content{font-family:var(--font);font-size:11px;line-height:1.5}
