@@ -483,3 +483,51 @@ td strong{color:#112a49}td small{color:#8291a4}tr:last-child td{border-bottom:0}
   #view-drivers tbody td:nth-child(6) .btn{white-space:normal;padding:8px 9px}
   #view-drivers .availability{white-space:nowrap}
 }
+
+
+/* Mobile orders: convert the wide operations table into readable order cards. */
+@media(max-width:720px){
+  #view-orders .panel{padding:10px}
+  #view-orders .table-wrap{overflow:visible;border:0;background:transparent}
+  #view-orders table{display:block;width:100%;min-width:0;border:0;border-spacing:0}
+  #view-orders thead{display:none}
+  #view-orders tbody{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  #view-orders tbody tr{
+    display:grid;grid-template-columns:minmax(0,1fr);
+    min-width:0;padding:10px 12px;background:#fff;
+    border:1px solid #e3edf6;border-radius:15px;
+    box-shadow:0 5px 15px #1027460d
+  }
+  #view-orders tbody td{
+    display:flex;align-items:flex-start;justify-content:space-between;
+    gap:12px;width:100%;min-width:0;padding:9px 0;
+    border-bottom:1px solid #edf2f7;text-align:right;
+    font-size:11px;line-height:1.45;overflow-wrap:anywhere;white-space:normal
+  }
+  #view-orders tbody td:before{
+    flex:0 0 92px;text-align:left;color:#71839a;
+    font-size:9px;font-weight:800;letter-spacing:.35px;content:""
+  }
+  #view-orders tbody td:nth-child(1):before{content:"PEDIDO / FECHA"}
+  #view-orders tbody td:nth-child(2):before{content:"CLIENTE"}
+  #view-orders tbody td:nth-child(3):before{content:"PRODUCTOS"}
+  #view-orders tbody td:nth-child(4):before{content:"DESTINO"}
+  #view-orders tbody td:nth-child(5):before{content:"TOTAL"}
+  #view-orders tbody td:nth-child(6):before{content:"ESTADO"}
+  #view-orders tbody td:nth-child(7):before{content:"ACCIONES"}
+  #view-orders tbody td>*{max-width:calc(100% - 104px);min-width:0}
+  #view-orders tbody td strong{display:block;overflow-wrap:anywhere}
+  #view-orders tbody td small{display:block;color:#8291a4;font-size:9px;overflow-wrap:anywhere}
+  #view-orders tbody td:nth-child(2),
+  #view-orders tbody td:nth-child(3),
+  #view-orders tbody td:nth-child(4),
+  #view-orders tbody td:nth-child(7){align-items:flex-start}
+  #view-orders .order-contact-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+  #view-orders .order-contact-actions .btn{padding:8px 9px;white-space:normal}
+  #view-orders .item-mini{display:flex;align-items:center;justify-content:flex-end;gap:7px;text-align:right}
+  #view-orders .item-mini img{width:34px;height:34px;flex:none;object-fit:cover;border-radius:7px}
+  #view-orders .table-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+  #view-orders .table-actions .btn{padding:8px 9px;white-space:normal}
+  #view-orders tbody td:last-child{border-bottom:0}
+  #view-orders .status-pill{white-space:normal}
+}
