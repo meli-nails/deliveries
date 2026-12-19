@@ -7,12 +7,21 @@
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const money = value => new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:2}).format(Number(value)||0);
   const digits = value => String(value||'').replace(/\D/g,'');
+  function whatsappNumber(value) {
+    let number=digits(value);
+    if(number.startsWith('00')) number=number.slice(2);
+    if(number.startsWith('549')) return number;
+    if(number.startsWith('54')) return '549'+number.slice(2).replace(/^9/,'');
+    if(number.startsWith('0')) number=number.slice(1);
+    if(number.length===10) return '549'+number;
+    return number;
+  }
   const dateFmt = value => value ? new Intl.DateTimeFormat('es-AR',{dateStyle:'short',timeStyle:'short'}).format(new Date(value)) : '—';
   const dayFmt = value => value ? new Intl.DateTimeFormat('es-AR',{dateStyle:'medium'}).format(new Date(value)) : '—';
   const statusLabels = {received:'Recibido',preparing:'Preparando',ready:'Listo para asignar',assigned:'Asignado',picked_up:'Retirado',on_the_way:'En camino',delivered:'Entregado',failed:'Fallido',cancelled:'Cancelado'};
   const roleLabels = {owner:'Propietario',admin:'Administrador',manager:'Gerente',operator:'Operador',dispatcher:'Despachador',cashier:'Caja',driver:'Repartidor'};
   const activeAssignment = ['assigned','accepted','picked_up','on_the_way'];
-  const state = {db:null,user:null,company:null,membership:null,branch:null,memberships:[],orders:[],products:[],drivers:[],customers:[],assignments:[],locations:[],events:[],cash:[],currentView:'dashboard',map:null,dashboardMap:null,mapMarkers:[],channel:null,driver:null,watchId:null,lastGpsSent:0,modal:null};
+  const state = {db:null,user:null,company:null,membership:null,branch:null,memberships:[],orders:[],products:[],drivers:[],customers:[],assignments:[],locations:[],events:[],cash:[],currentView:'dashboard',map:null,dashboardMap:null,mapMarkers:[],channel:null,driver:null,watchId:null,lastGpsSent:0,modal:null,orderPickerMap:null,orderPickerMarker:null};
 
   function notify(message, error=false) {
     toastEl.textContent=message; toastEl.classList.add('show');
@@ -38,8 +47,12 @@
     $('#appShell').classList.add('hidden'); $('#driverScreen').classList.add('hidden');
     $$('#authScreen [data-auth-tab]').forEach(b=>b.classList.toggle('active',b.dataset.authTab===tab));
     $('#loginForm').classList.toggle('hidden',tab!=='login'); $('#registerForm').classList.toggle('hidden',tab!=='register');
-    $('#authTitle').textContent=tab==='login'?'Ingresá a tu operación':'Creá tu espacio de trabajo';
-    $('#authDescription').textContent=tab==='login'?'Administrá pedidos, repartidores y entregas desde un solo lugar.':'Comenzá a organizar los pedidos de tu restaurante.';
+    const inviteMode = new URLSearchParams(location.search).has('invite');
+    const companyField = $('#registerForm').elements.company;
+    companyField.required = !inviteMode;
+    companyField.closest('label').classList.toggle('hidden', inviteMode);
+    $('#authTitle').textContent=tab==='login'?'Ingresá a tu operación':(inviteMode?'Activá tu cuenta de repartidor':'Creá tu espacio de trabajo');
+    $('#authDescription').textContent=tab==='login'?'Administrá pedidos, repartidores y entregas desde un solo lugar.':(inviteMode?'Registrate con tu correo para aceptar la invitación del restaurante.':'Comenzá a organizar los pedidos de tu restaurante.');
   }
   function showOnboarding() {
     $('#authScreen').classList.add('hidden'); $('#appShell').classList.add('hidden'); $('#driverScreen').classList.add('hidden');
@@ -56,7 +69,10 @@
     state.modal=title; $('#modalTitle').textContent=title; $('#modalContent').innerHTML=html; $('#modalLayer').classList.remove('hidden');
     $('#modalCard').scrollTop=0;
   }
-  function closeModal() { $('#modalLayer').classList.add('hidden'); $('#modalContent').innerHTML=''; state.modal=null; }
+  function closeModal() {
+    if(state.orderPickerMap){state.orderPickerMap.remove();state.orderPickerMap=null;state.orderPickerMarker=null;}
+    $('#modalLayer').classList.add('hidden'); $('#modalContent').innerHTML=''; state.modal=null;
+  }
   function changeView(view) {
     state.currentView=view;
     $$('.view').forEach(el=>el.classList.toggle('active',el.id==='view-'+view));
@@ -90,7 +106,7 @@
     $('#userRole').textContent=roleLabels[state.membership.role]||state.membership.role;
     $('#topUserName').textContent=profile?.full_name||state.user.email; $('#userInitial').textContent=(profile?.full_name||state.user.email||'U').charAt(0).toUpperCase();
     $('#todayLabel').textContent=new Intl.DateTimeFormat('es-AR',{weekday:'short',day:'numeric',month:'short'}).format(new Date());
-    if(state.membership.role==='cashier') { $('.nav-item').forEach(b=>{if(['products','drivers','settings','map'].includes(b.dataset.view))b.classList.add('hidden')}); $('#newOrderButton').classList.add('hidden'); } if(state.membership.role==='operator') $('.nav-item').forEach(b=>{if(['drivers','settings','cash'].includes(b.dataset.view))b.classList.add('hidden')}); if(state.membership.role==='dispatcher') $('.nav-item').forEach(b=>{if(['products','settings','cash'].includes(b.dataset.view))b.classList.add('hidden')});
+    if(state.membership.role==='cashier') { $('.nav-item').forEach(b=>{if(['products','drivers','settings','map'].includes(b.dataset.view))b.classList.add('hidden')}); $('#newOrderButton').classList.add('hidden'); $('#newOrderButton2').classList.add('hidden'); } if(state.membership.role==='operator') $('.nav-item').forEach(b=>{if(['drivers','settings','cash'].includes(b.dataset.view))b.classList.add('hidden')}); if(state.membership.role==='dispatcher') $('.nav-item').forEach(b=>{if(['products','settings','cash'].includes(b.dataset.view))b.classList.add('hidden')});
     await refreshAll();
     subscribeRealtime();
     changeView('dashboard');
@@ -181,7 +197,7 @@
     $('#productsEmpty').classList.toggle('hidden',state.products.length>0);
   }
   function renderDrivers() {
-    $('#driversTable').innerHTML=state.drivers.map(d=>'<tr><td><strong>'+escapeHtml(d.full_name)+'</strong>'+(d.notes?'<small>'+escapeHtml(d.notes)+'</small>':'')+'</td><td>'+escapeHtml(d.phone)+'<small><a class="inline-link" href="tel:'+digits(d.phone)+'">Llamar</a> · <a class="inline-link" target="_blank" rel="noopener" href="https://wa.me/'+digits(d.phone)+'">WhatsApp</a></small></td><td>'+escapeHtml(d.vehicle_type)+'</td><td><span class="availability '+d.status+'">● '+({available:'Disponible',busy:'Ocupado',offline:'Fuera de servicio'}[d.status])+'</span></td><td>'+(d.user_id?'<span class="status-pill delivered">Vinculado</span>':'<button class="btn quiet small" data-action="invite-driver" data-id="'+d.id+'">Crear acceso</button>')+'</td><td><div class="table-actions"><button class="btn quiet small" data-action="edit-driver" data-id="'+d.id+'">Editar</button><button class="btn quiet small" data-action="driver-status" data-id="'+d.id+'" data-status="'+(d.status==='offline'?'available':'offline')+'">'+(d.status==='offline'?'Habilitar':'Desactivar')+'</button></div></td></tr>').join('');
+    $('#driversTable').innerHTML=state.drivers.map(d=>'<tr><td><strong>'+escapeHtml(d.full_name)+'</strong>'+(d.notes?'<small>'+escapeHtml(d.notes)+'</small>':'')+'</td><td>'+escapeHtml(d.phone)+'<small><a class="inline-link" href="tel:'+digits(d.phone)+'">Llamar</a> · <a class="inline-link" target="_blank" rel="noopener" href="https://wa.me/'+whatsappNumber(d.phone)+'">WhatsApp</a></small></td><td>'+escapeHtml(d.vehicle_type)+'</td><td><span class="availability '+d.status+'">● '+({available:'Disponible',busy:'Ocupado',offline:'Fuera de servicio'}[d.status])+'</span></td><td>'+(d.user_id?'<span class="status-pill delivered">Vinculado</span>':'<button class="btn quiet small" data-action="invite-driver" data-id="'+d.id+'">Crear acceso</button>')+'</td><td><div class="table-actions"><button class="btn quiet small" data-action="edit-driver" data-id="'+d.id+'">Editar</button><button class="btn quiet small" data-action="driver-status" data-id="'+d.id+'" data-status="'+(d.status==='offline'?'available':'offline')+'">'+(d.status==='offline'?'Habilitar':'Desactivar')+'</button></div></td></tr>').join('');
     $('#driversEmpty').classList.toggle('hidden',state.drivers.length>0);
   }
   function renderCustomers() {
@@ -190,7 +206,7 @@
     $('#customersTable').innerHTML=rows.map(c=>{
       const orders=state.orders.filter(o=>o.customer_id===c.id);
       const last=orders[0];
-      return '<tr><td><strong>'+escapeHtml(c.full_name)+'</strong><small>'+dayFmt(c.created_at)+'</small></td><td>'+escapeHtml(c.phone)+'</td><td>'+escapeHtml(last?.delivery_address||'Sin dirección')+'<small>'+escapeHtml(last?.neighborhood||last?.locality||'')+'</small></td><td>'+orders.length+'</td><td><a class="inline-link" href="https://wa.me/'+digits(c.phone)+'" target="_blank" rel="noopener">WhatsApp ↗</a></td></tr>';
+      return '<tr><td><strong>'+escapeHtml(c.full_name)+'</strong><small>'+dayFmt(c.created_at)+'</small></td><td>'+escapeHtml(c.phone)+'</td><td>'+escapeHtml(last?.delivery_address||'Sin dirección')+'<small>'+escapeHtml(last?.neighborhood||last?.locality||'')+'</small></td><td>'+orders.length+'</td><td><a class="inline-link" href="https://wa.me/'+whatsappNumber(c.phone)+'" target="_blank" rel="noopener">WhatsApp ↗</a></td></tr>';
     }).join('');
     $('#customersEmpty').classList.toggle('hidden',rows.length>0);
   }
@@ -265,6 +281,10 @@
           <label class="full">Referencias<input name="references" placeholder="Entre calles, color de puerta, piso..."></label>
           <label>Latitud<input name="latitude" type="number" step="any" placeholder="-26.8241"></label>
           <label>Longitud<input name="longitude" type="number" step="any" placeholder="-65.2226"></label>
+          <div class="full location-picker-wrap">
+            <div class="location-picker-heading"><div><b>Ubicación exacta en el mapa</b><small>Mové el marcador hasta la puerta del cliente o usá el GPS.</small></div><button type="button" id="useCurrentLocation" class="btn quiet small">◎ Mi ubicación</button></div>
+            <div id="orderLocationPicker" class="location-picker"></div>
+          </div>
           <label>Origen<select name="source"><option value="phone">Teléfono</option><option value="whatsapp">WhatsApp</option><option value="counter">Mostrador</option><option value="web">Web</option><option value="other">Otro</option></select></label>
           <label>Forma de pago<select name="payment_method"><option value="cash">Efectivo</option><option value="transfer">Transferencia</option><option value="card">Tarjeta</option><option value="online">Pago online</option><option value="other">Otro</option></select></label>
           <div class="full"><div class="panel-heading"><div><h3>Productos del pedido</h3><p>Se guarda la imagen y el precio exactos de cada producto seleccionado.</p></div><button type="button" id="addOrderItem" class="btn quiet small">＋ Agregar</button></div><div id="orderItemsEditor"></div></div>
@@ -275,9 +295,42 @@
         </div>
         <div class="form-actions"><button type="button" class="btn quiet" data-close-modal>Cancelar</button><button class="btn primary">Guardar pedido</button></div>
       </form>`);
+    initializeOrderLocationPicker();
     addOrderItemRow(opts);
     $('#addOrderItem').addEventListener('click',()=>addOrderItemRow(opts));
     $('#orderCreateForm').addEventListener('submit',createOrder);
+  }
+  function initializeOrderLocationPicker() {
+    const element=$('#orderLocationPicker');
+    if(!element||!window.L)return;
+    const map=L.map(element,{scrollWheelZoom:true}).setView([-26.8241,-65.2226],13);
+    state.orderPickerMap=map;
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+    const latField=$('#orderCreateForm [name=latitude]'),lngField=$('#orderCreateForm [name=longitude]');
+    const setPoint=(lat,lng,center=true)=>{
+      latField.value=Number(lat).toFixed(6);lngField.value=Number(lng).toFixed(6);
+      const point=[Number(lat),Number(lng)];
+      if(state.orderPickerMarker)state.orderPickerMarker.setLatLng(point);
+      else state.orderPickerMarker=L.marker(point,{draggable:true}).addTo(map);
+      state.orderPickerMarker.off('dragend').on('dragend',event=>{
+        const p=event.target.getLatLng();latField.value=p.lat.toFixed(6);lngField.value=p.lng.toFixed(6);
+      });
+      if(center)map.setView(point,16);
+    };
+    map.on('click',event=>setPoint(event.latlng.lat,event.latlng.lng,false));
+    const syncInputs=()=>{
+      const lat=Number(latField.value),lng=Number(lngField.value);
+      if(latField.value!==''&&lngField.value!==''&&Number.isFinite(lat)&&Number.isFinite(lng)&&lat>=-90&&lat<=90&&lng>=-180&&lng<=180)setPoint(lat,lng,true);
+    };
+    latField.addEventListener('change',syncInputs);lngField.addEventListener('change',syncInputs);
+    if(latField.value!==''&&lngField.value!=='')syncInputs();
+    $('#useCurrentLocation').addEventListener('click',()=>{
+      if(!navigator.geolocation){notify('Este navegador no ofrece geolocalización.',true);return;}
+      navigator.geolocation.getCurrentPosition(pos=>{setPoint(pos.coords.latitude,pos.coords.longitude,true);notify('Ubicación actual marcada.');},
+        error=>notify(error.code===1?'Permiso de ubicación denegado.':'No se pudo obtener tu ubicación.',true),
+        {enableHighAccuracy:true,timeout:15000,maximumAge:10000});
+    });
+    setTimeout(()=>map.invalidateSize(),180);
   }
   function addOrderItemRow(options) {
     const wrap=$('#orderItemsEditor'),row=document.createElement('div');row.className='item-editor item-row';
@@ -376,13 +429,13 @@
     const rows=data||[];
     $('#driverOrders').innerHTML=rows.length?rows.map(a=>{
       const o=a.orders;const items=(o.order_items||[]).map(i=>'<div class="item-mini">'+(i.image_url?'<img src="'+escapeHtml(i.image_url)+'" alt="'+escapeHtml(i.product_name)+'">':'')+'<span>'+i.quantity+' × '+escapeHtml(i.product_name)+'</span></div>').join('');
-      const phone=digits(o.customer_phone),text=encodeURIComponent('Hola '+o.customer_name+', soy el repartidor de '+state.company.name+'. Ya estoy en tu domicilio. ¡Podés salir a recibir tu pedido!');
+      const phone=digits(o.customer_phone),waPhone=whatsappNumber(o.customer_phone),text=encodeURIComponent('Hola '+o.customer_name+', soy el repartidor de '+state.company.name+'. Ya estoy en tu domicilio. ¡Podés salir a recibir tu pedido!');
       let actions='';
       if(a.status==='assigned') actions='<button class="btn primary" data-driver-status="accepted" data-id="'+o.id+'">Aceptar entrega</button>';
       else if(a.status==='accepted') actions='<button class="btn primary" data-driver-status="picked_up" data-id="'+o.id+'">Retiré el pedido</button>';
       else if(a.status==='picked_up') actions='<button class="btn primary" data-driver-status="on_the_way" data-id="'+o.id+'">Iniciar recorrido</button>';
-      else if(a.status==='on_the_way') actions='<a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/'+phone+'?text='+text+'">Avisar que llegué por WhatsApp</a><button class="btn quiet" data-driver-status="delivered" data-id="'+o.id+'">Entregado</button><button class="btn danger" data-driver-status="failed" data-id="'+o.id+'">No pude entregar</button>';
-      return '<article class="driver-order-card"><span class="status-pill '+o.status+'">Pedido #'+o.order_number+' · '+statusLabels[o.status]+'</span><h3>'+escapeHtml(o.customer_name)+'</h3><p><b>Dirección:</b> '+escapeHtml(o.delivery_address)+', '+escapeHtml(o.locality)+'<br><b>Referencias:</b> '+escapeHtml(o.address_references||'Sin referencias')+'<br><b>Total:</b> '+money(o.total)+'</p><div class="contact-links"><a href="tel:'+phone+'">Llamar al cliente</a><a class="whatsapp" href="https://wa.me/'+phone+'" target="_blank" rel="noopener">WhatsApp</a></div><div class="driver-order-items">'+items+'</div><div class="driver-order-actions">'+actions+'</div></article>';
+      else if(a.status==='on_the_way') actions='<a class="btn primary" data-driver-arrived="'+o.id+'" target="_blank" rel="noopener" href="https://wa.me/'+waPhone+'?text='+text+'">Avisar que llegué por WhatsApp</a><button class="btn quiet" data-driver-status="delivered" data-id="'+o.id+'">Entregado</button><button class="btn danger" data-driver-status="failed" data-id="'+o.id+'">No pude entregar</button>';
+      return '<article class="driver-order-card"><span class="status-pill '+o.status+'">Pedido #'+o.order_number+' · '+statusLabels[o.status]+'</span><h3>'+escapeHtml(o.customer_name)+'</h3><p><b>Dirección:</b> '+escapeHtml(o.delivery_address)+', '+escapeHtml(o.locality)+'<br><b>Referencias:</b> '+escapeHtml(o.address_references||'Sin referencias')+'<br><b>Total:</b> '+money(o.total)+'</p><div class="contact-links"><a href="tel:'+phone+'">Llamar al cliente</a><a class="whatsapp" href="https://wa.me/'+waPhone+'" target="_blank" rel="noopener">WhatsApp</a></div><div class="driver-order-items">'+items+'</div><div class="driver-order-actions">'+actions+'</div></article>';
     }).join(''):'<div class="driver-order-card"><h3>No tenés entregas asignadas</h3><p>Cuando el restaurante te asigne un pedido, va a aparecer acá.</p></div>';
   }
   async function driverStatus(orderId,status) {
@@ -419,7 +472,7 @@
   }
   async function onRegister(e) {
     e.preventDefault();const fd=new FormData(e.currentTarget);
-    const {data,error}=await state.db.auth.signUp({email:fd.get('email'),password:fd.get('password'),options:{data:{full_name:fd.get('full_name').trim(),phone:fd.get('phone').trim(),restaurant_name:fd.get('company').trim()}}});
+    const {data,error}=await state.db.auth.signUp({email:fd.get('email'),password:fd.get('password'),options:{emailRedirectTo:location.href,data:{full_name:fd.get('full_name').trim(),phone:fd.get('phone').trim(),restaurant_name:fd.get('company')?.trim()||null}}});
     if(error){dbError(error,'No se pudo crear la cuenta.');return;}
     if(data.session){state.user=data.user;if(new URLSearchParams(location.search).has('invite')){notify('Cuenta creada. Vinculando invitación de repartidor…');await handleAuthenticatedUser(data.user);return;}const {error:companyError}=await state.db.rpc('create_company',{p_name:fd.get('company').trim(),p_full_name:fd.get('full_name').trim(),p_phone:fd.get('phone').trim()||null});if(companyError){dbError(companyError);return;}notify('Cuenta y restaurante creados.');await handleAuthenticatedUser(data.user);}
     else {notify('Cuenta creada. Confirmá tu correo y luego iniciá sesión para terminar la configuración.');showAuth('login');}
@@ -459,6 +512,11 @@
     document.addEventListener('click',e=>{
       const go=e.target.closest('[data-go]');if(go)changeView(go.dataset.go);
       const close=e.target.closest('[data-close-modal]');if(close)closeModal();
+      const arrived=e.target.closest('[data-driver-arrived]');
+      if(arrived){
+        state.db.rpc('driver_mark_arrived',{p_order_id:arrived.dataset.driverArrived})
+          .then(({error})=>{if(error)dbError(error,'No se pudo registrar la llegada.');else notify('Llegada registrada. Enviá el aviso desde WhatsApp.');});
+      }
       const action=e.target.closest('[data-action]');if(!action)return;
       const {id}=action.dataset;
       if(action.dataset.action==='status')transitionOrder(id,action.dataset.status);
