@@ -142,3 +142,12 @@
   border:1px solid #35516f;
 }
 .leaflet-bar{border:1px solid #35516f!important}
+
+/* Light basemap presentation across admin and public maps */
+.leaflet-container{background:#f1f5f9!important}
+.leaflet-tile-pane{filter:none!important}
+.leaflet-control-zoom a{background:#fff!important;color:#1e293b!important;border-color:#cbd5e1!important}
+.leaflet-control-attribution{background:rgba(255,255,255,.88)!important;color:#475569!important}
+.leaflet-control-attribution a{color:#1465BB!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff!important;color:#1e293b!important;border-color:#cbd5e1!important}
+.leaflet-bar{border-color:#cbd5e1!important}
