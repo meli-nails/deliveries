@@ -286,7 +286,7 @@
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
         maxZoom:19,
         attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'
-      }).addTo(map);;
+      }).addTo(map);
       if(elementId==='operationsMap') state.map=map; else state.dashboardMap=map;
     }
     setTimeout(()=>map.invalidateSize(),60);
