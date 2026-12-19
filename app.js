@@ -271,7 +271,7 @@
     let map=elementId==='operationsMap'?state.map:state.dashboardMap;
     if(!map) {
       map=L.map(elementId,{scrollWheelZoom:large,preferCanvas:true}).setView([-26.8241,-65.2226],12);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=cb1_5sqw_1_1f4c1908b77c76306558619b',{
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}{r}.png?key=cb1_5sqw_1_1f4c1908b77c76306558619b',{
         maxZoom:20,
         subdomains:'abcd',
         attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
