@@ -206,7 +206,9 @@
   function renderOrderRow(o) {
     const items=(o.order_items||[]).map(i=>'<div class="item-mini">'+(i.image_url?'<img src="'+escapeHtml(i.image_url)+'" alt="'+escapeHtml(i.product_name)+'" onerror="this.style.visibility=\'hidden\'">':'')+'<span>'+i.quantity+' × '+escapeHtml(i.product_name)+'</span></div>').join('')||'—';
     const destination=[o.delivery_address,o.neighborhood,o.locality].filter(Boolean).map(escapeHtml).join(', ');
-    return '<tr><td><strong>#'+o.order_number+'</strong><small>'+dateFmt(o.created_at)+'</small></td><td>'+escapeHtml(o.customer_name)+'<small>'+escapeHtml(o.customer_phone)+'</small></td><td>'+items+'</td><td>'+destination+'<small>'+(o.latitude!=null?'Ubicación marcada':'Sin coordenadas')+'</small></td><td><strong>'+money(o.total)+'</strong><small>'+escapeHtml(o.payment_method)+'</small></td><td><span class="status-pill '+o.status+'">'+statusLabels[o.status]+'</span></td><td><div class="table-actions">'+orderActions(o)+'</div></td></tr>';
+    const phone=digits(o.customer_phone),wa=whatsappNumber(o.customer_phone),message=encodeURIComponent('Hola '+o.customer_name+', te contactamos por tu pedido #'+o.order_number+' de '+(state.company?.name||'nuestro negocio')+'.');
+    const contact=phone.length>=8?'<div class="order-contact-actions"><a class="btn whatsapp small" href="https://wa.me/'+wa+'?text='+message+'" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a '+escapeHtml(o.customer_name)+'">WhatsApp</a><a class="btn quiet small" href="tel:'+phone+'" aria-label="Llamar a '+escapeHtml(o.customer_name)+'">Llamar</a></div>':'<small>Sin teléfono válido</small>';
+    return '<tr><td><strong>#'+o.order_number+'</strong><small>'+dateFmt(o.created_at)+'</small></td><td><strong>'+escapeHtml(o.customer_name)+'</strong><small>'+escapeHtml(o.customer_phone)+'</small>'+contact+'</td><td>'+items+'</td><td>'+destination+'<small>'+(o.latitude!=null?'Ubicación marcada':'Sin coordenadas')+'</small></td><td><strong>'+money(o.total)+'</strong><small>'+escapeHtml(o.payment_method)+'</small></td><td><span class="status-pill '+o.status+'">'+statusLabels[o.status]+'</span></td><td><div class="table-actions">'+orderActions(o)+'</div></td></tr>';
   }
   function renderOrders() {
     const query=($('#orderSearch')?.value||'').toLowerCase(),filter=$('#orderStatusFilter')?.value||'';
@@ -287,6 +289,36 @@
       state.mapMarkers[elementId].push(marker);pts.push([l.latitude,l.longitude]);
     });
     if(pts.length) map.fitBounds(pts,{padding:[24,24],maxZoom:14});
+  }
+  async function sharePublicOrderLink() {
+    const button=$('#shareOrderLinkButton');
+    if(button?.disabled)return;
+    if(button){button.disabled=true;button.textContent='Generando...';}
+    try {
+      const {data,error}=await state.db.rpc('create_public_order_link');
+      if(error)throw error;
+      const url=new URL('pedido.html',window.location.href);
+      url.searchParams.set('token',data);
+      const link=url.toString();
+      openModal('Enlace para recibir pedidos',`
+        <div class="public-link-result">
+          <div class="success-mark">✓</div>
+          <h3>Tu enlace está listo</h3>
+          <p>Compartilo con tus clientes por WhatsApp. El enlace puede reutilizarse para recibir nuevos pedidos. Si generás otro, el anterior dejará de funcionar.</p>
+          <label>Enlace público<input id="publicOrderLinkValue" type="url" readonly value="${escapeHtml(link)}"></label>
+          <div class="form-actions">
+            <button type="button" class="btn quiet" data-close-modal>Cerrar</button>
+            <button type="button" class="btn primary" id="copyPublicOrderLink">Copiar enlace</button>
+            <a class="btn whatsapp" href="https://wa.me/?text=${encodeURIComponent('Hacé tu pedido acá: '+link)}" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          </div>
+        </div>`);
+      $('#copyPublicOrderLink').addEventListener('click',async()=>{
+        const input=$('#publicOrderLinkValue');
+        try { await navigator.clipboard.writeText(link); notify('Enlace copiado.'); }
+        catch { input.focus();input.select();document.execCommand('copy');notify('Enlace copiado.'); }
+      });
+    } catch(error) { dbError(error,'No se pudo generar el enlace de pedidos.'); }
+    finally { if(button){button.disabled=false;button.textContent='Compartir enlace';} }
   }
   function modalOrder() {
     if(!state.branch){notify('La sucursal principal no está configurada.',true);return;}
@@ -744,7 +776,7 @@
       if(action.dataset.action==='invite-driver')inviteDriver(id);
       if(action.dataset.action==='driver-status')state.db.from('drivers').update({status:action.dataset.status,updated_at:new Date().toISOString()}).eq('id',id).eq('company_id',state.company.id).then(({error})=>{if(error)dbError(error);else refreshAll()});
     });
-    $('#newOrderButton').addEventListener('click',modalOrder);$('#newOrderButton2').addEventListener('click',modalOrder);
+    $('#newOrderButton').addEventListener('click',modalOrder);$('#newOrderButton2').addEventListener('click',modalOrder);$('#shareOrderLinkButton').addEventListener('click',sharePublicOrderLink);
     $('#addProductButton').addEventListener('click',()=>modalProduct());$('#addDriverButton').addEventListener('click',()=>modalDriver());
     $('#addCashButton').addEventListener('click',modalCash);$('#exportHistoryButton').addEventListener('click',exportHistory);
     $('#closeModalButton').addEventListener('click',closeModal);$('#modalLayer').addEventListener('click',e=>{if(e.target===$('#modalLayer'))closeModal()});
