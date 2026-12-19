@@ -434,7 +434,7 @@ td strong{color:#112a49}td small{color:#8291a4}tr:last-child td{border-bottom:0}
 }
 @media(max-width:720px){
   .sidebar{
-    left:-min(398px,92vw);width:min(398px,92vw);
+    left:-398px;width:min(398px,92vw);
     padding:27px 19px 18px;
     background:linear-gradient(180deg,#061b40 0%,#031536 100%);
     border-right:1px solid #174477;
