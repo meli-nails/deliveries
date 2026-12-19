@@ -283,11 +283,10 @@
     let map=elementId==='operationsMap'?state.map:state.dashboardMap;
     if(!map) {
       map=L.map(elementId,{scrollWheelZoom:large,preferCanvas:true}).setView([-26.8241,-65.2226],12);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{
-        maxZoom:20,
-        subdomains:'abcd',
-        attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
-      }).addTo(map);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+        maxZoom:19,
+        attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'
+      }).addTo(map);;
       if(elementId==='operationsMap') state.map=map; else state.dashboardMap=map;
     }
     setTimeout(()=>map.invalidateSize(),60);
