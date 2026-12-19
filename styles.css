@@ -72,3 +72,73 @@
 .public-order-toast.error{border-color:#b94c62}
 @media(max-width:850px){.public-order-layout{grid-template-columns:1fr}.public-cart-panel{position:static;order:-1}.public-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.public-order-shell{padding:14px 12px 28px}.public-order-intro{padding:24px 0 18px}.public-menu-panel,.public-cart-panel{padding:14px}.public-product-grid{grid-template-columns:1fr}.public-product-card{display:grid;grid-template-columns:112px 1fr}.public-product-card>img,.public-product-placeholder{height:100%;min-height:130px}.public-product-info{padding:11px}.public-form-grid{grid-template-columns:1fr}.public-order-state{margin:50px auto;padding:20px}.orders-toolbar-actions{width:100%}.orders-toolbar-actions .btn{flex:1}}
+
+
+/* Delibery blue palette: consistent surfaces and clear component hierarchy */
+:root{
+  --bg:#07152b;
+  --panel:#0d2040;
+  --panel2:#12305a;
+  --line:#214a78;
+  --muted:#9bb8d4;
+  --text:#f1f8ff;
+  --purple:#2196F3;
+  --purple2:#1465BB;
+  --cyan:#B9FFFF;
+}
+.auth-card,.stat-card,.panel,.product-card,.modal-card,.driver-order-card{
+  background:linear-gradient(145deg,#0d2040,#0a1a33);
+  border-color:#214a78;
+}
+.sidebar,.driver-top{background:#081a34ed;border-color:#214a78}
+.sidebar-company,.sidebar-bottom,.today-label,.recent-order,.item-editor,
+.location-picker-wrap,.location-picker,.image-upload-field input[type=file]{
+  background:#10294b;border-color:#214a78;
+}
+.auth-tabs,.auth-form input,.stack-form input,.stack-form select,
+.form-grid input,.form-grid select,.form-grid textarea,
+.field-label input,.field-label select,.field-label textarea,
+.search-field,.filters input,.filters select{
+  background:#091b34;border-color:#28517d;color:#f1f8ff;
+}
+.auth-tabs button.active,.nav-item:hover,.nav-item.active,.stat-icon,
+.company-avatar,.driver-avatar{background:#123d78}
+.btn.primary{background:linear-gradient(120deg,#2196F3,#1465BB);color:#fff}
+.btn.quiet{background:#10294b;border-color:#28517d;color:#dcecff}
+.inline-link,.text-button{color:#81C9FA}
+.eyebrow,.nav-item.active>span{color:#B9FFFF}
+.status-pill.ready,.status-pill.assigned{background:#123d78;color:#B9FFFF}
+.status-pill.picked_up,.status-pill.on_the_way{background:#173b58;color:#b9e8ff}
+.break-track i{background:linear-gradient(90deg,#1465BB,#2196F3)}
+/* Leaflet must remain inside its own stacking context */
+.operations-map,.mini-map,.location-picker{
+  position:relative;
+  z-index:0;
+  isolation:isolate;
+}
+.leaflet-container{position:relative;z-index:0;background:#111c2b}
+.modal-layer{z-index:2000}
+#toast,.public-order-toast{z-index:2100}
+.sidebar{z-index:1200}
+.mobile-backdrop.open{z-index:1190}
+.topbar{position:relative;z-index:1100}
+/* Neutral map styling: no saturated road colors or default blue pins */
+.leaflet-tile-pane{
+  filter:grayscale(1) saturate(0) contrast(1.04);
+}
+.leaflet-control-zoom a{
+  background:#0d2040!important;
+  color:#dcecff!important;
+  border-color:#35516f!important;
+}
+.leaflet-control-attribution{
+  background:rgba(7,21,43,.82)!important;
+  color:#a9bfd3!important;
+}
+.leaflet-control-attribution a{color:#81C9FA!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{
+  background:#0d2040;
+  color:#f1f8ff;
+  border:1px solid #35516f;
+}
+.leaflet-bar{border:1px solid #35516f!important}
