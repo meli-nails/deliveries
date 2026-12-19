@@ -270,22 +270,30 @@
     const el=document.getElementById(elementId); if(!el||!el.isConnected)return;
     let map=elementId==='operationsMap'?state.map:state.dashboardMap;
     if(!map) {
-      map=L.map(elementId,{scrollWheelZoom:large}).setView([-26.8241,-65.2226],12);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+      map=L.map(elementId,{scrollWheelZoom:large,preferCanvas:true}).setView([-26.8241,-65.2226],12);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
+        maxZoom:20,
+        subdomains:'abcd',
+        attribution:'© OpenStreetMap © CARTO'
+      }).addTo(map);
       if(elementId==='operationsMap') state.map=map; else state.dashboardMap=map;
     }
     setTimeout(()=>map.invalidateSize(),60);
     state.mapMarkers[elementId]?.forEach(m=>map.removeLayer(m)); state.mapMarkers[elementId]=[];
     const pts=[];
     state.orders.filter(o=>o.latitude!=null&&o.longitude!=null&&!['delivered','cancelled'].includes(o.status)).forEach(o=>{
-      const marker=L.marker([o.latitude,o.longitude]).addTo(map).bindPopup('<b>Pedido #'+o.order_number+'</b><br>'+escapeHtml(o.customer_name)+'<br>'+escapeHtml(statusLabels[o.status]));
+      const marker=L.circleMarker([o.latitude,o.longitude],{
+        radius:7,color:'#dbe5ef',weight:2,fillColor:'#64748b',fillOpacity:.95
+      }).addTo(map).bindPopup('<b>Pedido #'+o.order_number+'</b><br>'+escapeHtml(o.customer_name)+'<br>'+escapeHtml(statusLabels[o.status]));
       state.mapMarkers[elementId].push(marker);pts.push([o.latitude,o.longitude]);
     });
     const latestByDriver=new Map();
     state.locations.forEach(l=>{if(!latestByDriver.has(l.driver_id))latestByDriver.set(l.driver_id,l)});
     latestByDriver.forEach(l=>{
       const driver=state.drivers.find(d=>d.id===l.driver_id);if(!driver)return;
-      const marker=L.circleMarker([l.latitude,l.longitude],{radius:8,color:'#d7fff0',fillColor:'#29b98e',fillOpacity:1,weight:2}).addTo(map).bindPopup('<b>'+escapeHtml(driver.full_name)+'</b><br>GPS: '+dateFmt(l.recorded_at));
+      const marker=L.circleMarker([l.latitude,l.longitude],{
+        radius:9,color:'#f1f5f9',fillColor:'#94a3b8',fillOpacity:1,weight:2
+      }).addTo(map).bindPopup('<b>'+escapeHtml(driver.full_name)+'</b><br>GPS: '+dateFmt(l.recorded_at));
       state.mapMarkers[elementId].push(marker);pts.push([l.latitude,l.longitude]);
     });
     if(pts.length) map.fitBounds(pts,{padding:[24,24],maxZoom:14});
