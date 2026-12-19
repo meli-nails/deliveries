@@ -295,7 +295,7 @@
     if(button?.disabled)return;
     if(button){button.disabled=true;button.textContent='Generando...';}
     try {
-      const {data,error}=await state.db.rpc('create_public_order_link');
+      const {data,error}=await state.db.rpc('create_public_order_link',{p_branch_id:state.branch?.id});
       if(error)throw error;
       const url=new URL('pedido.html',window.location.href);
       url.searchParams.set('token',data);
