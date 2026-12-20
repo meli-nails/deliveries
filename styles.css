@@ -1596,3 +1596,7 @@ input,select,textarea{font-size:15px}
   .mobile-delibery-logo{width:100px;max-height:29px}
   .topbar-right{gap:7px}
 }
+
+
+/* Uploaded artwork belongs to the Pedidos recientes section, not the mobile menu. */
+.recent-orders-icon img{display:block;width:19px;height:19px;object-fit:contain}
