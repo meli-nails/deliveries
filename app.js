@@ -208,7 +208,7 @@
     return '<div class="driver-line"><div class="driver-avatar">'+escapeHtml(d.full_name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())+'</div><div class="driver-line-info"><b>'+escapeHtml(d.full_name)+'</b><small>'+escapeHtml(d.vehicle_type)+' · '+(loc?'GPS '+dateFmt(loc.recorded_at):'sin ubicación reciente')+'</small></div><span class="availability '+d.status+'">● '+statusText+'</span></div>';
   }
   function orderActions(o) {
-    const details='<button class="order-art-button" type="button" data-action="details" data-id="'+o.id+'" aria-label="Ver detalles del pedido"><img src="Asset/Polish_20261220_103718169.png" alt="Detalles"></button>';
+    const details='<button class="btn quiet small" type="button" data-action="details" data-id="'+o.id+'">Detalles</button>';
     if(['received','preparing','ready'].includes(o.status)) {
       if(o.status==='received') return '<button class="btn quiet small" data-action="status" data-id="'+o.id+'" data-status="preparing">Preparar</button>';
       if(o.status==='preparing') return '<button class="btn quiet small" data-action="status" data-id="'+o.id+'" data-status="ready">Marcar listo</button>';
