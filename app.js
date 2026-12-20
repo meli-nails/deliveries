@@ -208,19 +208,21 @@
     return '<div class="driver-line"><div class="driver-avatar">'+escapeHtml(d.full_name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())+'</div><div class="driver-line-info"><b>'+escapeHtml(d.full_name)+'</b><small>'+escapeHtml(d.vehicle_type)+' · '+(loc?'GPS '+dateFmt(loc.recorded_at):'sin ubicación reciente')+'</small></div><span class="availability '+d.status+'">● '+statusText+'</span></div>';
   }
   function orderActions(o) {
+    const details='<button class="order-art-button" type="button" data-action="details" data-id="'+o.id+'" aria-label="Ver detalles del pedido"><img src="Asset/Polish_20261220_103718169.png" alt="Detalles"></button>';
     if(['received','preparing','ready'].includes(o.status)) {
       if(o.status==='received') return '<button class="btn quiet small" data-action="status" data-id="'+o.id+'" data-status="preparing">Preparar</button>';
       if(o.status==='preparing') return '<button class="btn quiet small" data-action="status" data-id="'+o.id+'" data-status="ready">Marcar listo</button>';
-      return ['owner','admin','manager','dispatcher'].includes(state.membership?.role)?'<button class="btn primary small" data-action="assign" data-id="'+o.id+'">Asignar</button>':'<button class="btn quiet small" data-action="details" data-id="'+o.id+'">Detalles</button>';
+      return ['owner','admin','manager','dispatcher'].includes(state.membership?.role)?'<button class="btn primary small" data-action="assign" data-id="'+o.id+'">Asignar</button>':details;
     }
-    return '<button class="btn quiet small" data-action="details" data-id="'+o.id+'">Detalles</button>';
+    return details;
   }
   function renderOrderRow(o) {
     const items=(o.order_items||[]).map(i=>'<div class="item-mini">'+(i.image_url?'<img src="'+escapeHtml(i.image_url)+'" alt="'+escapeHtml(i.product_name)+'" onerror="this.style.visibility=\'hidden\'">':'')+'<span>'+i.quantity+' × '+escapeHtml(i.product_name)+'</span></div>').join('')||'—';
     const destination=[o.delivery_address,o.neighborhood,o.locality].filter(Boolean).map(escapeHtml).join(', ');
     const phone=digits(o.customer_phone),wa=whatsappNumber(o.customer_phone),message=encodeURIComponent('Hola '+o.customer_name+', te contactamos por tu pedido #'+o.order_number+' de '+(state.company?.name||'nuestro negocio')+'.');
-    const contact=phone.length>=8?'<div class="order-contact-actions"><a class="btn whatsapp small" href="https://wa.me/'+wa+'?text='+message+'" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a '+escapeHtml(o.customer_name)+'">WhatsApp</a><a class="btn quiet small" href="tel:'+phone+'" aria-label="Llamar a '+escapeHtml(o.customer_name)+'">Llamar</a></div>':'<small>Sin teléfono válido</small>';
-    return '<tr><td><strong>#'+o.order_number+'</strong><small>'+dateFmt(o.created_at)+'</small></td><td><strong>'+escapeHtml(o.customer_name)+'</strong><small>'+escapeHtml(o.customer_phone)+'</small>'+contact+'</td><td>'+items+'</td><td>'+destination+'<small>'+(o.latitude!=null?'Ubicación marcada':'Sin coordenadas')+'</small></td><td><strong>'+money(o.total)+'</strong><small>'+escapeHtml(o.payment_method)+'</small></td><td><span class="status-pill '+o.status+'">'+statusLabels[o.status]+'</span></td><td><div class="table-actions">'+orderActions(o)+'</div></td></tr>';
+    const contact=phone.length>=8?'<div class="order-contact-actions"><a class="order-art-link" href="https://wa.me/'+wa+'?text='+message+'" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a '+escapeHtml(o.customer_name)+'"><img src="Asset/Polish_20261220_104050742.png" alt="WhatsApp"></a><a class="order-art-link" href="tel:'+phone+'" aria-label="Llamar a '+escapeHtml(o.customer_name)+'"><img src="Asset/Polish_20261220_103119853.png" alt="Llamar"></a></div>':'<small>Sin teléfono válido</small>';
+    const mapAction=o.latitude!=null&&o.longitude!=null?'<a class="order-art-link order-map-link" href="https://www.google.com/maps?q='+encodeURIComponent(o.latitude+','+o.longitude)+'" target="_blank" rel="noopener" aria-label="Ver ubicación del pedido en el mapa"><img src="Asset/Polish_20261220_103308011.png" alt="Ver mapa"></a>':'';
+    return '<tr><td><strong>#'+o.order_number+'</strong><small>'+dateFmt(o.created_at)+'</small></td><td><strong>'+escapeHtml(o.customer_name)+'</strong><small>'+escapeHtml(o.customer_phone)+'</small>'+contact+'</td><td>'+items+'</td><td>'+destination+'<small>'+(o.latitude!=null&&o.longitude!=null?'Ubicación marcada':'Sin coordenadas')+'</small>'+mapAction+'</td><td><strong>'+money(o.total)+'</strong><small>'+escapeHtml(o.payment_method)+'</small></td><td><span class="status-pill '+o.status+'">'+statusLabels[o.status]+'</span></td><td><div class="table-actions">'+orderActions(o)+'</div></td></tr>';
   }
   function renderOrders() {
     const query=($('#orderSearch')?.value||'').toLowerCase(),filter=$('#orderStatusFilter')?.value||'';
