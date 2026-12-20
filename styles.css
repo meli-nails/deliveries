@@ -1563,7 +1563,7 @@ input,select,textarea{font-size:15px}
 .driver-top .delibery-logo{width:146px;max-height:40px}
 .sidebar>.brand{min-height:42px}
 .mobile-brand{min-width:0}
-.mobile-delibery-logo{width:124px;max-height:34px;object-fit:contain}
+.mobile-delibery-logo{width:160px;max-width:100%;max-height:48px;object-fit:contain}
 .menu-toggle img{display:block;width:34px;height:34px;object-fit:contain}
 .image-link{display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;line-height:0;flex:none}
 .image-link img{display:block;width:100%;height:100%;object-fit:contain}
@@ -1571,14 +1571,14 @@ input,select,textarea{font-size:15px}
 .image-link-all{width:102px;height:39px}
 @media(max-width:720px){
   .sidebar>.brand{padding-bottom:22px}
-  .mobile-delibery-logo{width:112px;max-height:31px}
+  .mobile-delibery-logo{width:150px;max-height:45px}
   .menu-toggle{padding:0;width:34px;height:34px}
   .menu-toggle img{width:32px;height:32px}
   .image-link-map{width:128px;height:34px}
   .image-link-all{width:91px;height:34px}
 }
 @media(max-width:380px){
-  .mobile-delibery-logo{width:100px;max-height:29px}
+  .mobile-delibery-logo{width:140px;max-height:42px}
   .topbar-right{gap:7px}
 }
 
@@ -2004,12 +2004,10 @@ input,select,textarea{font-size:15px}
 /* Artwork uploaded for the Pedidos section. */
 #view-orders .orders-heading-art{display:block;width:min(245px,100%);height:auto;max-height:58px;object-fit:contain;object-position:left center}
 #view-orders .order-contact-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:9px}
-#view-orders .order-art-link,#view-orders .order-art-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:82px;height:34px;padding:0;border:0;background:transparent;box-shadow:none;line-height:0;text-decoration:none;cursor:pointer}
-#view-orders .order-art-link img,#view-orders .order-art-button img{display:block;width:100%;height:100%;object-fit:contain}
+#view-orders .order-art-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:82px;height:34px;padding:0;border:0;background:transparent;box-shadow:none;line-height:0;text-decoration:none;cursor:pointer}
+#view-orders .order-art-link img{display:block;width:100%;height:100%;object-fit:contain}
 #view-orders .order-map-link{margin-top:7px}
-#view-orders .table-actions .order-art-button{width:88px;height:36px}
 @media(max-width:720px){
   #view-orders .orders-heading-art{width:min(220px,100%);max-height:52px}
   #view-orders .order-art-link{width:78px;height:34px}
-  #view-orders .table-actions .order-art-button{width:84px;height:36px}
 }
