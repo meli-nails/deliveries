@@ -1745,3 +1745,33 @@ input,select,textarea{font-size:15px}
   object-fit:contain;
   background:transparent;
 }
+
+
+/* La imagen "Ver todos" ya trae su propio fondo: neutralizar los estilos
+   genéricos de .dashboard-panel .inline-link que agregan una segunda capa. */
+.dashboard-panel .panel-heading .image-link-all,
+.dashboard-panel .image-link-all,
+.dashboard-panel .panel-heading button.image-link-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  line-height: 0;
+  overflow: visible;
+}
+
+.dashboard-panel .image-link-all img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
