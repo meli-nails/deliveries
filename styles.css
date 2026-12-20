@@ -1798,10 +1798,10 @@ input,select,textarea{font-size:15px}
 /* Tamaño reforzado del botón gráfico "Ver mapa completo"; la imagen conserva su fondo original. */
 #view-dashboard .map-dashboard-panel .panel-heading > .image-link-map{
   display:inline-flex !important;
-  flex:0 0 210px !important;
-  width:210px !important;
-  min-width:210px !important;
-  height:53px !important;
+  flex:0 0 175px !important;
+  width:175px !important;
+  min-width:175px !important;
+  height:44px !important;
 }
 #view-dashboard .map-dashboard-panel .panel-heading > .image-link-map img{
   width:100% !important;
@@ -1810,17 +1810,17 @@ input,select,textarea{font-size:15px}
 }
 @media(max-width:720px){
   #view-dashboard .map-dashboard-panel .panel-heading > .image-link-map{
-    flex-basis:181px !important;
-    width:181px !important;
-    min-width:181px !important;
-    height:47px !important;
+    flex-basis:155px !important;
+    width:155px !important;
+    min-width:155px !important;
+    height:40px !important;
   }
 }
 @media(max-width:380px){
   #view-dashboard .map-dashboard-panel .panel-heading > .image-link-map{
-    flex-basis:172px !important;
-    width:172px !important;
-    min-width:172px !important;
-    height:44px !important;
+    flex-basis:148px !important;
+    width:148px !important;
+    min-width:148px !important;
+    height:38px !important;
   }
 }
