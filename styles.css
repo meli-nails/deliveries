@@ -1794,6 +1794,27 @@ input,select,textarea{font-size:15px}
   box-shadow: none;
 }
 
+/* Tamaño visible del botón gráfico "Ver todos", sin añadirle fondo. */
+#view-dashboard .recent-panel .panel-heading > .image-link-all{
+  flex:0 0 126px !important;
+  width:126px !important;
+  min-width:126px !important;
+  height:42px !important;
+}
+#view-dashboard .recent-panel .panel-heading > .image-link-all img{
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+}
+@media(max-width:720px){
+  #view-dashboard .recent-panel .panel-heading > .image-link-all{
+    flex-basis:116px !important;
+    width:116px !important;
+    min-width:116px !important;
+    height:39px !important;
+  }
+}
+
 
 /* Tamaño reforzado del botón gráfico "Ver mapa completo"; la imagen conserva su fondo original. */
 #view-dashboard .map-dashboard-panel .panel-heading > .image-link-map{
