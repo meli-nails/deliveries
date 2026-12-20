@@ -1551,7 +1551,4 @@ input,select,textarea{font-size:15px}
     line-height:1.25!important;
     gap:10px!important;
   }
-  #mainNav > .nav-item > span:not(.nav-badge){
-    font-size:14px!important;
-  }
 }
