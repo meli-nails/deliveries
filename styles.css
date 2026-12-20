@@ -1083,3 +1083,157 @@ input,select,textarea{font-size:15px}
   #view-orders tbody td:before{flex-basis:78px;font-size:10px}
   #view-orders .item-mini img{width:50px;height:50px}
 }
+
+
+/* Login screen: white premium authentication card on a deep Delibery-blue canvas. */
+.auth-screen{
+  min-height:100vh!important;
+  padding:22px!important;
+  place-items:center!important;
+  background:
+    radial-gradient(ellipse at 82% 2%,rgba(0,105,255,.46),transparent 35%),
+    radial-gradient(ellipse at 8% 100%,rgba(0,105,255,.34),transparent 34%),
+    linear-gradient(135deg,#031535 0%,#061e4c 58%,#031432 100%)!important;
+}
+.auth-card{
+  width:min(100%,940px)!important;
+  padding:44px 45px 35px!important;
+  border-radius:42px!important;
+  border:1px solid rgba(218,232,255,.95)!important;
+  background:linear-gradient(145deg,#fff 0%,#fbfcff 100%)!important;
+  box-shadow:0 28px 90px rgba(0,8,31,.32),inset 0 1px 0 #fff!important;
+}
+.auth-brand{
+  gap:22px!important;
+  margin:0 0 29px!important;
+  padding:0 0 20px;
+  border-bottom:1px solid #e6edf7;
+}
+.auth-brand .brand-mark{
+  width:104px;height:100px;flex:none;border-radius:27px;
+  background:linear-gradient(140deg,#43c2ff 0%,#0877f4 52%,#0341c9 100%)!important;
+  color:#fff;font:900 52px var(--display);
+  box-shadow:0 12px 24px rgba(0,91,218,.20)!important;
+}
+.auth-brand>span:last-child b{
+  color:#061d4b!important;font:800 47px/1 var(--display)!important;
+  letter-spacing:-2.5px!important;
+}
+.auth-brand>span:last-child small{
+  margin-top:8px;color:#52658a!important;font-size:27px!important;
+  letter-spacing:-.7px;
+}
+.auth-intro{margin-bottom:26px}
+.auth-screen .eyebrow{
+  color:#075ce8!important;font-size:22px!important;
+  letter-spacing:4px!important;font-weight:800;
+}
+.auth-intro h1{
+  color:#061d4b!important;font:800 54px/1.12 var(--display)!important;
+  letter-spacing:-2.4px!important;margin:13px 0 15px!important;
+}
+.auth-intro p{
+  color:#52658a!important;font-size:27px!important;
+  line-height:1.4!important;margin:0 0 25px!important;
+}
+.auth-tabs{
+  display:grid;grid-template-columns:1fr 1fr;
+  padding:0!important;margin:0 0 26px!important;
+  border:2px solid #d4e3ff!important;border-radius:27px!important;
+  background:#edf3ff!important;overflow:hidden;
+}
+.auth-tabs button{
+  min-height:82px;padding:15px 18px!important;
+  border-radius:23px!important;background:transparent!important;
+  color:#092450!important;font-size:27px!important;font-weight:800!important;
+}
+.auth-tabs button.active{
+  color:#fff!important;
+  background:linear-gradient(125deg,#12a4ff 0%,#0750e8 100%)!important;
+  box-shadow:0 9px 19px rgba(0,91,232,.22)!important;
+}
+.auth-form{gap:23px!important}
+.auth-form label{
+  display:grid;grid-template-columns:1fr;gap:10px!important;
+  color:#0b2854!important;font-size:25px!important;font-weight:800!important;
+}
+.auth-form label:before{
+  display:inline-block;color:#075ce8;font-size:23px;
+  font-weight:900;margin-right:9px;
+}
+#loginForm label:nth-child(1):before{content:"✉"}
+#loginForm label:nth-child(2):before{content:"▣"}
+.auth-form input{
+  min-height:82px!important;padding:18px 29px!important;
+  border:2px solid #c9d9ff!important;border-radius:25px!important;
+  background:#fff!important;color:#102b55!important;
+  font-size:27px!important;
+  box-shadow:inset 0 1px 2px rgba(16,43,85,.025)!important;
+}
+.auth-form input::placeholder{color:#7181a4!important}
+.auth-form input:focus{
+  border-color:#1689f6!important;
+  outline:4px solid rgba(22,137,246,.11)!important;
+}
+.auth-form .btn.wide{
+  min-height:98px!important;margin-top:4px!important;
+  border-radius:29px!important;
+  background:linear-gradient(120deg,#0da5ff 0%,#0750e8 100%)!important;
+  color:#fff!important;font-size:34px!important;font-weight:800!important;
+  box-shadow:0 13px 24px rgba(0,88,226,.24)!important;
+}
+#loginForm .btn.wide:before{content:"↪";font-size:43px;line-height:1;margin-right:13px}
+.auth-screen .text-button{
+  justify-self:center;padding:5px 8px!important;
+  color:#075ce8!important;font-size:25px!important;font-weight:600!important;
+}
+#loginForm #forgotPassword{
+  position:relative;width:100%;margin-top:7px;
+}
+#loginForm #forgotPassword:before,
+#loginForm #forgotPassword:after{
+  content:"";position:absolute;top:50%;width:27%;height:2px;background:#d7e4ff;
+}
+#loginForm #forgotPassword:before{left:0}
+#loginForm #forgotPassword:after{right:0}
+#loginForm #resendConfirmation{margin-top:-12px}
+.auth-foot{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  margin:24px 0 0!important;padding-top:0;
+  color:#52658a!important;font-size:20px!important;
+}
+.auth-foot:before{
+  content:"✓";display:grid;place-items:center;
+  width:39px;height:39px;border-radius:50%;
+  color:#fff;background:linear-gradient(145deg,#169dff,#064bd9);
+  font-size:24px;font-weight:900;
+}
+@media(max-width:720px){
+  .auth-screen{padding:16px 12px!important}
+  .auth-card{width:min(100%,560px)!important;padding:25px 21px 23px!important;border-radius:27px!important}
+  .auth-brand{gap:13px!important;margin-bottom:22px!important;padding-bottom:17px}
+  .auth-brand .brand-mark{width:62px;height:62px;border-radius:18px;font-size:34px}
+  .auth-brand>span:last-child b{font-size:29px!important;letter-spacing:-1.3px!important}
+  .auth-brand>span:last-child small{font-size:14px!important;margin-top:5px}
+  .auth-intro{margin-bottom:20px}
+  .auth-screen .eyebrow{font-size:11px!important;letter-spacing:2.1px!important}
+  .auth-intro h1{font-size:30px!important;letter-spacing:-1.1px!important;margin:9px 0 9px!important}
+  .auth-intro p{font-size:14px!important;line-height:1.5!important;margin-bottom:18px!important}
+  .auth-tabs{margin-bottom:19px!important;border-radius:17px!important}
+  .auth-tabs button{min-height:53px;padding:10px 8px!important;border-radius:14px!important;font-size:14px!important}
+  .auth-form{gap:16px!important}
+  .auth-form label{font-size:14px!important;gap:7px!important}
+  .auth-form label:before{font-size:15px}
+  .auth-form input{min-height:54px!important;padding:12px 15px!important;border-radius:16px!important;font-size:15px!important}
+  .auth-form .btn.wide{min-height:62px!important;border-radius:18px!important;font-size:19px!important}
+  #loginForm .btn.wide:before{font-size:25px;margin-right:7px}
+  .auth-screen .text-button{font-size:14px!important}
+  #loginForm #forgotPassword:before,#loginForm #forgotPassword:after{width:16%}
+  .auth-foot{font-size:11px!important;gap:10px;margin-top:17px!important}
+  .auth-foot:before{width:27px;height:27px;font-size:16px}
+}
+@media(max-width:380px){
+  .auth-card{padding:22px 16px 20px!important}
+  .auth-intro h1{font-size:27px!important}
+  .auth-tabs button{font-size:12px!important}
+}
