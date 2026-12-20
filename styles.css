@@ -1558,3 +1558,15 @@ input,select,textarea{font-size:15px}
 @media screen and (max-width:720px){
   .mobile-alerts img{width:30px!important;height:30px!important}
 }
+
+
+/* Mobile drawer: hide destinations already present in the fixed bottom bar. */
+@media (max-width: 720px){
+  #appShell #sidebar #mainNav button.nav-item[data-view="dashboard"],
+  #appShell #sidebar #mainNav button.nav-item[data-view="orders"],
+  #appShell #sidebar #mainNav button.nav-item[data-view="drivers"],
+  #appShell #sidebar #mainNav button.nav-item[data-view="settings"]{
+    display:none !important;
+  }
+  #appShell #sidebar #mainNav > .nav-label:first-child{display:none !important;}
+}
