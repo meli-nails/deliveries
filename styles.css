@@ -1495,3 +1495,36 @@ input,select,textarea{font-size:15px}
     min-height:100dvh!important;
   }
 }
+
+
+/* Critical mobile layout recovery: keep the authenticated app visible and scrollable. */
+@media screen and (max-width:720px){
+  html,body{
+    height:auto!important;
+    min-height:100%!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior-y:auto!important;
+  }
+  #appShell{
+    display:block!important;
+    height:auto!important;
+    min-height:100dvh!important;
+    overflow:visible!important;
+  }
+  #appShell.hidden{display:none!important}
+  #appShell .main-content{
+    display:block!important;
+    height:auto!important;
+    min-height:100dvh!important;
+    overflow:visible!important;
+    overscroll-behavior-y:auto!important;
+    padding:0 12px calc(106px + env(safe-area-inset-bottom))!important;
+  }
+  #authScreen,#onboardingScreen,#driverScreen{
+    height:auto!important;
+    min-height:100dvh!important;
+    overflow:visible!important;
+  }
+  #authScreen.hidden,#onboardingScreen.hidden,#driverScreen.hidden{display:none!important}
+}
