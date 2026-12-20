@@ -1236,14 +1236,10 @@ input,select,textarea{font-size:15px}
     padding:0!important;margin:7px 0 18px!important;
   }
   #view-orders .section-toolbar>div:first-child{
-    position:relative!important;padding-left:54px!important;min-height:48px!important;
+    position:relative!important;padding-left:0!important;min-height:0!important;
   }
   #view-orders .section-toolbar>div:first-child:before{
-    content:"◇"!important;position:absolute!important;left:0!important;top:0!important;
-    display:grid!important;place-items:center!important;width:42px!important;height:42px!important;
-    border:3px solid #35adff!important;border-radius:10px!important;
-    color:#35adff!important;font-size:31px!important;font-weight:800!important;
-    line-height:1!important;
+    display:none!important;content:none!important;
   }
   #view-orders .section-toolbar:before,
   #view-orders .section-toolbar:after{display:none!important;content:none!important}
