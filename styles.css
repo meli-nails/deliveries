@@ -1547,8 +1547,8 @@ input,select,textarea{font-size:15px}
 /* Mobile right drawer: slightly smaller section-name typography. */
 @media screen and (max-width:720px){
   #mainNav > .nav-item{
-    font-size:10px!important;
-    line-height:1.25!important;
+    font-size:11px!important;
+    line-height:1.35!important;
     gap:10px!important;
   }
 }
