@@ -1656,13 +1656,13 @@ input,select,textarea{font-size:15px}
 }
 
 
-/* Slightly larger Delibery logo in the sidebar navigation. */
+/* Logo Delibery más grande en la navegación lateral. */
 .sidebar>.brand .delibery-logo{
-  width:190px;
-  max-height:53px;
+  width:218px;
+  max-height:61px;
 }
 .sidebar>.brand{
-  min-height:53px;
+  min-height:61px;
 }
 
 
