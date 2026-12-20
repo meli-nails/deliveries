@@ -703,3 +703,33 @@ input,select,textarea{font-size:15px}
   .dashboard-stats .stat-foot{font-size:10px;line-height:1.3}
   .dashboard-stats .stat-card{min-height:112px;padding:14px 12px}
 }
+
+
+/* Sidebar compacta y cierre de sesión siempre accesible */
+@media(max-width:720px){
+  .sidebar{
+    width:min(225px,82vw);
+    left:-100%;
+    height:100vh;
+    height:100dvh;
+    padding:16px 11px 10px;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+  .sidebar.open{left:0}
+  .sidebar>.brand{padding:0 5px 14px}
+  .sidebar-company{padding:9px 8px;margin-bottom:7px}
+  .nav-label{padding:8px 8px 5px;font-size:8px}
+  .nav-item{padding:8px 9px;margin:1px 0;gap:9px;font-size:10px}
+  .sidebar-bottom{
+    position:sticky;
+    bottom:0;
+    flex:none;
+    margin-top:10px;
+    padding:9px;
+    background:#171d32;
+    box-shadow:0 -8px 18px #101529;
+  }
+  .sidebar-bottom button{display:grid;place-items:center;flex:none;width:34px;height:34px}
+  .sidebar-bottom button img{display:block;width:29px;height:29px;object-fit:contain}
+}
