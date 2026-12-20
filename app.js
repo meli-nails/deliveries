@@ -242,7 +242,7 @@
     $('#customersTable').innerHTML=rows.map(c=>{
       const orders=state.orders.filter(o=>o.customer_id===c.id);
       const last=orders[0];
-      return '<tr><td><strong>'+escapeHtml(c.full_name)+'</strong><small>'+dayFmt(c.created_at)+'</small></td><td>'+escapeHtml(c.phone)+'</td><td>'+escapeHtml(last?.delivery_address||'Sin dirección')+'<small>'+escapeHtml(last?.neighborhood||last?.locality||'')+'</small></td><td>'+orders.length+'</td><td><a class="inline-link" href="https://wa.me/'+whatsappNumber(c.phone)+'" target="_blank" rel="noopener">WhatsApp ↗</a></td></tr>';
+      return '<tr><td><strong>'+escapeHtml(c.full_name)+'</strong><small>'+dayFmt(c.created_at)+'</small></td><td>'+escapeHtml(c.phone)+'</td><td>'+escapeHtml(last?.delivery_address||'Sin dirección')+'<small>'+escapeHtml(last?.neighborhood||last?.locality||'')+'</small></td><td>'+orders.length+'</td><td><a class="inline-link" href="https://wa.me/'+whatsappNumber(c.phone)+'" target="_blank" rel="noopener">WhatsApp</a></td></tr>';
     }).join('');
     $('#customersEmpty').classList.toggle('hidden',rows.length>0);
   }
