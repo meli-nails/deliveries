@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="./styles.css?v=login-card-compact-20261220">
+<link rel="stylesheet" href="./styles.css?v=no-emoji-interface-20261220">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="./supabase-config.js"></script>
@@ -107,7 +107,7 @@
         <button type="button" id="menuToggle" class="menu-toggle" aria-label="Abrir menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
         <span id="todayLabel" class="today-label"></span>
         <span class="user-chip"><i id="userInitial" class="profile-avatar" aria-label="Perfil de usuario">R</i><span id="topUserName">Usuario</span></span>
-        <button class="btn primary" id="newOrderButton">＋ Carga manual</button>
+        <button class="btn primary" id="newOrderButton">Carga manual</button>
       </div>
     </header>
     <div id="globalError" class="global-error hidden"></div>
@@ -141,7 +141,7 @@
     </section>
 
     <section id="view-orders" class="view">
-      <div class="section-toolbar"><div><h2>Gestión de pedidos</h2><p>Recibí pedidos desde tu enlace o cargalos manualmente. Contactá al cliente desde cada solicitud.</p></div><div class="orders-toolbar-actions"><button class="btn quiet" id="shareOrderLinkButton">↗ Compartir enlace</button><button class="btn primary" id="newOrderButton2">＋ Carga manual</button></div></div>
+      <div class="section-toolbar"><div><h2>Gestión de pedidos</h2><p>Recibí pedidos desde tu enlace o cargalos manualmente. Contactá al cliente desde cada solicitud.</p></div><div class="orders-toolbar-actions"><button class="btn quiet" id="shareOrderLinkButton">Compartir enlace</button><button class="btn primary" id="newOrderButton2">＋ Carga manual</button></div></div>
       <div class="panel"><div class="filters"><input id="orderSearch" placeholder="Buscar por pedido, cliente o teléfono"><select id="orderStatusFilter"><option value="">Todos los estados</option><option value="received">Recibido</option><option value="preparing">Preparando</option><option value="ready">Listo para asignar</option><option value="assigned">Asignado</option><option value="picked_up">Retirado</option><option value="on_the_way">En camino</option><option value="delivered">Entregado</option><option value="failed">Fallido</option><option value="cancelled">Cancelado</option></select></div><div class="table-wrap"><table><thead><tr><th>PEDIDO / FECHA</th><th>CLIENTE</th><th>PRODUCTOS</th><th>DESTINO</th><th>TOTAL</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody id="ordersTable"></tbody></table></div><div id="ordersEmpty" class="empty-state hidden">Todavía no hay pedidos. Compartí tu enlace de pedidos o cargá uno manualmente.</div></div>
     </section>
 
