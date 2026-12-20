@@ -1528,3 +1528,17 @@ input,select,textarea{font-size:15px}
   }
   #authScreen.hidden,#onboardingScreen.hidden,#driverScreen.hidden{display:none!important}
 }
+
+
+/* Mobile drawer: avoid duplicating destinations already available in the bottom navigation. */
+@media screen and (max-width:720px){
+  #mainNav > .nav-item[data-view="dashboard"],
+  #mainNav > .nav-item[data-view="orders"],
+  #mainNav > .nav-item[data-view="drivers"],
+  #mainNav > .nav-item[data-view="settings"]{
+    display:none!important;
+  }
+  #mainNav > .nav-label:first-child{
+    display:none!important;
+  }
+}
