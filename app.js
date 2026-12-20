@@ -292,13 +292,13 @@
     setTimeout(()=>map.invalidateSize(),60);
     state.mapMarkers[elementId]?.forEach(m=>map.removeLayer(m)); state.mapMarkers[elementId]=[];
     const pts=[];
+    const orderIcon=L.icon({
+      iconUrl:'Asset/Polish_20261220_024902869.png',
+      iconSize:[34,34],
+      iconAnchor:[17,32],
+      popupAnchor:[0,-29]
+    });
     state.orders.filter(o=>o.latitude!=null&&o.longitude!=null&&!['delivered','cancelled'].includes(o.status)).forEach(o=>{
-      const orderIcon=L.icon({
-        iconUrl:'Asset/Polish_20261220_024902869.png',
-        iconSize:[34,34],
-        iconAnchor:[17,32],
-        popupAnchor:[0,-29]
-      });
       const marker=L.marker([o.latitude,o.longitude],{icon:orderIcon})
         .addTo(map).bindPopup('<b>Pedido #'+o.order_number+'</b><br>'+escapeHtml(o.customer_name)+'<br>'+escapeHtml(statusLabels[o.status]));
       state.mapMarkers[elementId].push(marker);pts.push([o.latitude,o.longitude]);
