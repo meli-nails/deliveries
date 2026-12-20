@@ -1352,3 +1352,22 @@ input,select,textarea{font-size:15px}
   #view-orders tbody td:before{flex-basis:78px!important;font-size:10px!important}
   #view-orders .item-mini img{width:50px!important;height:50px!important}
 }
+
+
+/* Mobile navigation drawer enters from the right edge. Desktop sidebar stays unchanged. */
+@media screen and (max-width:720px){
+  .sidebar{
+    left:auto!important;
+    right:-270px!important;
+    width:255px!important;
+    height:100dvh!important;
+    max-height:100dvh!important;
+    overflow-y:auto!important;
+    transition:right .24s ease!important;
+    box-shadow:0 20px 70px rgba(0,0,0,.42)!important;
+  }
+  .sidebar.open{
+    left:auto!important;
+    right:0!important;
+  }
+}
