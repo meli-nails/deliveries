@@ -1654,3 +1654,13 @@ input,select,textarea{font-size:15px}
   max-height:100%;
   object-fit:contain;
 }
+
+
+/* Slightly larger Delibery logo in the sidebar navigation. */
+.sidebar>.brand .delibery-logo{
+  width:170px;
+  max-height:47px;
+}
+.sidebar>.brand{
+  min-height:47px;
+}
