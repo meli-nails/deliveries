@@ -344,7 +344,7 @@
       notify('La sesión del administrador no está lista. Cerrá sesión e ingresá nuevamente.',true);
       return;
     }
-    if(button){button.disabled=true;button.textContent='Generando...';}
+    if(button){button.disabled=true;button.setAttribute('aria-busy','true');}
     openModal('Preparando enlace de pedidos',`
       <div class="public-link-result">
         <p>Estamos generando el enlace seguro para que tus clientes puedan hacer pedidos.</p>
@@ -391,7 +391,7 @@
           <div class="form-actions"><button type="button" class="btn primary" data-close-modal>Entendido</button></div>
         </div>`);
     } finally {
-      if(button){button.disabled=false;button.textContent='Compartir enlace';}
+      if(button){button.disabled=false;button.removeAttribute('aria-busy');}
     }
   }
   function modalOrder() {
