@@ -1664,3 +1664,19 @@ input,select,textarea{font-size:15px}
 .sidebar>.brand{
   min-height:47px;
 }
+
+
+/* Menu artwork centered and clearly visible inside the Pedidos recientes circle. */
+.heading-icon.recent-orders-icon{
+  background:#e4f2ff;
+  overflow:hidden;
+}
+.heading-icon.recent-orders-icon img{
+  display:block;
+  width:82%;
+  height:82%;
+  max-width:82%;
+  max-height:82%;
+  object-fit:contain;
+  object-position:center;
+}
