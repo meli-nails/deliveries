@@ -1552,3 +1552,9 @@ input,select,textarea{font-size:15px}
     gap:10px!important;
   }
 }
+
+
+/* Slightly reduce the notification bell in the mobile top navigation. */
+@media screen and (max-width:720px){
+  .mobile-alerts img{width:30px!important;height:30px!important}
+}
