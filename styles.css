@@ -1600,3 +1600,7 @@ input,select,textarea{font-size:15px}
 
 /* Uploaded artwork belongs to the Pedidos recientes section, not the mobile menu. */
 .recent-orders-icon img{display:block;width:19px;height:19px;object-fit:contain}
+
+
+/* Location artwork is the small heading icon beside "Mapa de entregas". */
+.map-deliveries-icon img{display:block;width:20px;height:20px;object-fit:contain}
