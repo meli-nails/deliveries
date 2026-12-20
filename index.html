@@ -7,17 +7,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="./styles.css?v=drawer-cleanup-20261220-2">
+<link rel="stylesheet" href="./styles.css?v=assets-integration-20261220-1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="./supabase-config.js"></script>
-<script defer src="./app.js?v=osm-tiles-20261219"></script>
+<script defer src="./app.js?v=assets-integration-20261220-1"></script>
 </head>
 <body>
 <div id="toast" role="status" aria-live="polite"></div>
 <section id="authScreen" class="auth-screen">
   <div class="auth-card">
-    <div class="brand auth-brand"><span class="brand-mark">D</span><span><b>delibery</b><small>Tu operación, bajo control</small></span></div>
+    <div class="brand auth-brand"><img class="delibery-logo" src="Asset/Polish_20261220_015213534.png" alt="Delibery"></div>
     <div class="auth-intro"><span class="eyebrow">PLATAFORMA DE DELIVERY</span><h1 id="authTitle">Ingresá a tu operación</h1><p id="authDescription">Administrá pedidos, repartidores y entregas desde un solo lugar.</p></div>
     <div class="auth-tabs"><button class="active" data-auth-tab="login">Iniciar sesión</button><button data-auth-tab="register">Crear cuenta</button></div>
     <form id="loginForm" class="auth-form">
@@ -42,7 +42,7 @@
 
 <section id="onboardingScreen" class="auth-screen hidden">
   <div class="auth-card">
-    <div class="brand auth-brand"><span class="brand-mark">D</span><span><b>delibery</b><small>Configuración inicial</small></span></div>
+    <div class="brand auth-brand"><img class="delibery-logo" src="Asset/Polish_20261220_015213534.png" alt="Delibery"></div>
     <div class="auth-intro"><span class="eyebrow">UN ÚLTIMO PASO</span><h1>Configurá tu restaurante</h1><p>Tu cuenta ya está autenticada. Completá los datos para crear tu espacio de trabajo.</p></div>
     <form id="onboardingForm" class="auth-form">
       <label>Nombre del restaurante<input name="company" required minlength="2" maxlength="120" placeholder="Nombre comercial"></label>
@@ -55,7 +55,7 @@
 </section>
 
 <section id="driverScreen" class="driver-screen hidden">
-  <header class="driver-top"><div class="brand"><span class="brand-mark">D</span><span><b>delibery</b><small>App del repartidor</small></span></div><button id="driverLogout" class="btn quiet">Salir</button></header>
+  <header class="driver-top"><div class="brand"><img class="delibery-logo" src="Asset/Polish_20261220_015213534.png" alt="Delibery"></div><button id="driverLogout" class="btn quiet">Salir</button></header>
   <main class="driver-main">
     <div class="driver-welcome"><span class="eyebrow">TU JORNADA</span><h1 id="driverHello">Mis entregas</h1><p id="driverCompany"></p></div>
     <div class="tracking-panel"><div><b>Ubicación en vivo</b><small id="trackingState">El seguimiento se activa mientras mantenés esta pantalla abierta.</small></div><button id="trackingButton" class="btn primary">Activar GPS</button></div>
@@ -65,7 +65,7 @@
 
 <div id="appShell" class="app-shell hidden">
   <aside class="sidebar" id="sidebar">
-    <div class="brand"><span class="brand-mark">D</span><span><b>delibery</b><small>OPERACIONES</small></span></div>
+    <div class="brand"><img class="delibery-logo" src="Asset/Polish_20261220_015213534.png" alt="Delibery"></div>
     <div class="sidebar-company"><span class="company-avatar profile-avatar" id="companyAvatar" aria-label="Perfil de usuario">R</span><span><b id="companyName">Restaurante</b><small id="userRole">Administrador</small></span></div>
     <nav id="mainNav">
       <span class="nav-label">GESTIÓN PRINCIPAL</span>
@@ -88,23 +88,12 @@
     <header class="topbar">
       <div class="topbar-left">
         <div class="desktop-heading"><div class="breadcrumb">Delibery <span>/</span> <b id="breadcrumbCurrent">Resumen</b></div><h1 id="pageTitle">Resumen de operaciones</h1></div>
-        <div class="mobile-brand" aria-label="Delibery">
-          <svg viewBox="0 0 72 46" aria-hidden="true">
-            <path d="M2 10h19M7 19h17M2 28h18" fill="none" stroke="#168de5" stroke-width="4" stroke-linecap="round"/>
-            <path d="M21 9h30a3 3 0 0 1 3 3v22H21z" fill="#f7fbff"/>
-            <path d="M54 18h8l7 8v8H54z" fill="#f7fbff"/>
-            <path d="M59 21h3l5 6h-8z" fill="#75c8ff"/>
-            <path d="M26 14h18v11H26z" fill="#bde7ff"/>
-            <circle cx="31" cy="35" r="6" fill="#061a35" stroke="#75c8ff" stroke-width="3"/>
-            <circle cx="59" cy="35" r="6" fill="#061a35" stroke="#75c8ff" stroke-width="3"/>
-          </svg>
-          <span><b>Deli</b><em>bery</em></span>
-        </div>
+        <div class="mobile-brand" aria-label="Delibery"><img class="delibery-logo mobile-delibery-logo" src="Asset/Polish_20261220_015213534.png" alt="Delibery"></div>
       </div>
       <div class="topbar-right">
         <span id="mobileOnline" class="mobile-online"><i></i> En línea</span>
         <div class="mobile-alerts" aria-label="Pedidos pendientes"><img src="Asset/Polish_20261219_161856697.png" alt=""><i id="mobilePendingBadge" class="hidden">0</i></div>
-        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Abrir menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Abrir menú"><img src="Asset/Polish_20261220_021950473.png" alt=""></button>
         <span id="todayLabel" class="today-label"></span>
         <span class="user-chip"><i id="userInitial" class="profile-avatar" aria-label="Perfil de usuario">R</i><span id="topUserName">Usuario</span></span>
         <button class="btn primary" id="newOrderButton">Carga manual</button>
@@ -119,7 +108,7 @@
         <article class="panel dashboard-panel map-dashboard-panel">
           <div class="panel-heading">
             <div class="panel-title-with-icon"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Mapa de entregas</h3></div>
-            <button class="inline-link" data-go="map">Ver mapa completo →</button>
+            <button class="inline-link image-link image-link-map" data-go="map" aria-label="Ver mapa completo"><img src="Asset/Polish_20261220_015706504.png" alt=""></button>
           </div>
           <div id="dashboardMap" class="mini-map"></div>
           <div class="map-legend"><span><i class="legend-dot customer"></i>Destino</span><span><i class="legend-dot driver"></i>Repartidor</span></div>
@@ -128,7 +117,7 @@
         <article class="panel dashboard-panel recent-panel">
           <div class="panel-heading">
             <div class="panel-title-with-icon"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12"/><circle cx="4" cy="5" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="19" r="1"/></svg></span><h3>Pedidos recientes</h3></div>
-            <button class="inline-link" data-go="orders">Ver todos →</button>
+            <button class="inline-link image-link image-link-all" data-go="orders" aria-label="Ver todos los pedidos"><img src="Asset/Polish_20261220_021459845.png" alt=""></button>
           </div>
           <div id="recentOrders" class="recent-orders"></div>
         </article>
