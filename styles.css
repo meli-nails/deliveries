@@ -1542,3 +1542,16 @@ input,select,textarea{font-size:15px}
     display:none!important;
   }
 }
+
+
+/* Mobile right drawer: slightly smaller section-name typography. */
+@media screen and (max-width:720px){
+  #mainNav > .nav-item{
+    font-size:10px!important;
+    line-height:1.25!important;
+    gap:10px!important;
+  }
+  #mainNav > .nav-item > span:not(.nav-badge){
+    font-size:14px!important;
+  }
+}
