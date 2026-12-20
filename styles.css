@@ -2028,3 +2028,11 @@ input,select,textarea{font-size:15px}
   #view-orders .order-art-link{width:78px;height:34px}
   #view-orders .table-actions .order-art-button{width:84px;height:36px}
 }
+
+
+/* Botones gráficos de acciones principales en Gestión de pedidos. */
+#view-orders .orders-toolbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+#view-orders .orders-art-action{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:190px;height:52px;padding:0;border:0;background:transparent;box-shadow:none;border-radius:0;line-height:0;cursor:pointer}
+#view-orders .orders-art-action img{display:block;width:100%;height:100%;object-fit:contain}
+#view-orders .orders-art-action:disabled{opacity:.65;cursor:wait}
+@media(max-width:720px){#view-orders .orders-toolbar-actions{justify-content:flex-start;gap:9px}#view-orders .orders-art-action{width:min(46vw,180px);height:48px}}
