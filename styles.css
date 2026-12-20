@@ -1796,10 +1796,10 @@ input,select,textarea{font-size:15px}
 
 /* Tamaño visible del botón gráfico "Ver todos", sin añadirle fondo. */
 #view-dashboard .recent-panel .panel-heading > .image-link-all{
-  flex:0 0 126px !important;
-  width:126px !important;
-  min-width:126px !important;
-  height:44px !important;
+  flex:0 0 124.74px !important;
+  width:124.74px !important;
+  min-width:124.74px !important;
+  height:43.56px !important;
 }
 #view-dashboard .recent-panel .panel-heading > .image-link-all img{
   width:100% !important;
@@ -1808,10 +1808,10 @@ input,select,textarea{font-size:15px}
 }
 @media(max-width:720px){
   #view-dashboard .recent-panel .panel-heading > .image-link-all{
-    flex-basis:116px !important;
-    width:116px !important;
-    min-width:116px !important;
-    height:40px !important;
+    flex-basis:114.84px !important;
+    width:114.84px !important;
+    min-width:114.84px !important;
+    height:39.6px !important;
   }
 }
 
