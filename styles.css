@@ -664,3 +664,23 @@ input,select,textarea{font-size:15px}
   .modal-header h2{font-size:23px}
   .mobile-nav-item{font-size:11px}
 }
+
+
+/* Larger dashboard metric icons, aligned beside the numeric values. */
+.dashboard-stats .stat-icon{
+  width:58px;height:58px;border-radius:17px;
+}
+.dashboard-stats .stat-icon svg,
+.dashboard-stats .stat-icon .stat-art{
+  width:43px;height:43px;display:block;object-fit:contain;
+}
+.dashboard-stats .stat-card{
+  grid-template-columns:58px minmax(0,1fr);
+  gap:12px;
+}
+@media(max-width:720px){
+  .dashboard-stats .stat-icon{width:54px;height:54px}
+  .dashboard-stats .stat-icon svg,
+  .dashboard-stats .stat-icon .stat-art{width:41px;height:41px}
+  .dashboard-stats .stat-card{grid-template-columns:54px minmax(0,1fr);gap:10px}
+}
