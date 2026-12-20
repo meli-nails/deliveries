@@ -1161,7 +1161,7 @@ input,select,textarea{font-size:15px}
   display:inline-block;color:#075ce8;font-size:23px;
   font-weight:900;margin-right:9px;
 }
-#loginForm label:nth-child(1):before{content:"✉"}
+/* Login labels use text only; no pictograms. */
 #loginForm label:nth-child(2):before{content:"▣"}
 .auth-form input{
   min-height:82px!important;padding:18px 29px!important;
@@ -1182,7 +1182,7 @@ input,select,textarea{font-size:15px}
   color:#fff!important;font-size:34px!important;font-weight:800!important;
   box-shadow:0 13px 24px rgba(0,88,226,.24)!important;
 }
-#loginForm .btn.wide:before{content:"↪";font-size:43px;line-height:1;margin-right:13px}
+/* Login action uses text only; no pictograms. */
 .auth-screen .text-button{
   justify-self:center;padding:5px 8px!important;
   color:#075ce8!important;font-size:25px!important;font-weight:600!important;
