@@ -901,3 +901,14 @@ input,select,textarea{font-size:15px}
 @media(min-width:721px){
   #menuToggle{display:none!important}
 }
+
+
+/* Dashboard: slightly smaller icons in the four metric cards. */
+@media(max-width:720px){
+  .dashboard-stats .stat-card{grid-template-columns:56px minmax(0,1fr)}
+  .dashboard-stats .stat-icon{width:56px;height:56px}
+}
+@media(max-width:390px){
+  .dashboard-stats .stat-card{grid-template-columns:51px minmax(0,1fr)}
+  .dashboard-stats .stat-icon{width:51px;height:51px}
+}
