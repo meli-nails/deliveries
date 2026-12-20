@@ -2014,3 +2014,17 @@ input,select,textarea{font-size:15px}
   .public-order-body .public-order-form select{font-size:16px;min-height:45px}
   .public-order-body .public-order-state{margin:42px auto;padding:25px 19px}
 }
+
+
+/* Artwork uploaded for the Pedidos section. */
+#view-orders .orders-heading-art{display:block;width:min(245px,100%);height:auto;max-height:58px;object-fit:contain;object-position:left center}
+#view-orders .order-contact-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:9px}
+#view-orders .order-art-link,#view-orders .order-art-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:82px;height:34px;padding:0;border:0;background:transparent;box-shadow:none;line-height:0;text-decoration:none;cursor:pointer}
+#view-orders .order-art-link img,#view-orders .order-art-button img{display:block;width:100%;height:100%;object-fit:contain}
+#view-orders .order-map-link{margin-top:7px}
+#view-orders .table-actions .order-art-button{width:88px;height:36px}
+@media(max-width:720px){
+  #view-orders .orders-heading-art{width:min(220px,100%);max-height:52px}
+  #view-orders .order-art-link{width:78px;height:34px}
+  #view-orders .table-actions .order-art-button{width:84px;height:36px}
+}
