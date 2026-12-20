@@ -1466,3 +1466,32 @@ input,select,textarea{font-size:15px}
   content:none!important;
   display:none!important;
 }
+
+
+/* Prevent empty page-area scrolling on short mobile views. */
+@media screen and (max-width:720px){
+  html,body{
+    min-height:100%!important;
+    height:100%!important;
+    overflow-y:hidden!important;
+    overscroll-behavior-y:none!important;
+  }
+  #appShell{
+    height:100dvh!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  #appShell .main-content{
+    height:100dvh!important;
+    min-height:0!important;
+    overflow-y:auto!important;
+    overscroll-behavior-y:contain!important;
+    padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;
+  }
+  #appShell .sidebar{
+    overscroll-behavior:contain!important;
+  }
+  #authScreen,#onboardingScreen,#driverScreen{
+    min-height:100dvh!important;
+  }
+}
