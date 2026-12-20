@@ -1799,7 +1799,7 @@ input,select,textarea{font-size:15px}
   flex:0 0 126px !important;
   width:126px !important;
   min-width:126px !important;
-  height:42px !important;
+  height:44px !important;
 }
 #view-dashboard .recent-panel .panel-heading > .image-link-all img{
   width:100% !important;
@@ -1811,7 +1811,7 @@ input,select,textarea{font-size:15px}
     flex-basis:116px !important;
     width:116px !important;
     min-width:116px !important;
-    height:39px !important;
+    height:40px !important;
   }
 }
 
