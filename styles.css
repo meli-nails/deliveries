@@ -1658,11 +1658,11 @@ input,select,textarea{font-size:15px}
 
 /* Slightly larger Delibery logo in the sidebar navigation. */
 .sidebar>.brand .delibery-logo{
-  width:170px;
-  max-height:47px;
+  width:190px;
+  max-height:53px;
 }
 .sidebar>.brand{
-  min-height:47px;
+  min-height:53px;
 }
 
 
