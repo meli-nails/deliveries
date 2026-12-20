@@ -1777,20 +1777,32 @@ input,select,textarea{font-size:15px}
 }
 
 
-/* Aumentar el tamaño de la imagen-botón "Ver mapa completo" sin añadirle otro fondo. */
-.dashboard-panel .image-link-map{
-  width:184px;
-  height:47px;
+/* Tamaño reforzado del botón gráfico "Ver mapa completo"; la imagen conserva su fondo original. */
+#view-dashboard .map-dashboard-panel .panel-heading > .image-link-map{
+  display:inline-flex !important;
+  flex:0 0 220px !important;
+  width:220px !important;
+  min-width:220px !important;
+  height:56px !important;
+}
+#view-dashboard .map-dashboard-panel .panel-heading > .image-link-map img{
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
 }
 @media(max-width:720px){
-  .dashboard-panel .image-link-map{
-    width:154px;
-    height:41px;
+  #view-dashboard .map-dashboard-panel .panel-heading > .image-link-map{
+    flex-basis:190px !important;
+    width:190px !important;
+    min-width:190px !important;
+    height:49px !important;
   }
 }
 @media(max-width:380px){
-  .dashboard-panel .image-link-map{
-    width:145px;
-    height:39px;
+  #view-dashboard .map-dashboard-panel .panel-heading > .image-link-map{
+    flex-basis:180px !important;
+    width:180px !important;
+    min-width:180px !important;
+    height:46px !important;
   }
 }
