@@ -642,3 +642,25 @@ td strong{color:#112a49}td small{color:#8291a4}tr:last-child td{border-bottom:0}
 /* Keep the original line icons in the left navigation; Asset artwork is used elsewhere. */
 #mainNav .nav-item .nav-icon img{display:none!important}
 #mainNav .nav-item .nav-icon svg{display:block;width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round}
+
+
+/* Readability pass: larger page headings, section labels and touch targets. */
+.topbar h1{font-size:clamp(22px,2.5vw,28px)}
+.view>.section-toolbar h2,.view>.welcome-row h2{font-size:clamp(23px,2.6vw,29px);line-height:1.2}
+.panel-heading h3,.panel>h3,.settings-grid>.panel h3{font-size:16px;line-height:1.35}
+.btn{font-size:14px;min-height:42px;padding:11px 17px}
+.section-toolbar>.btn{font-size:14px}
+.orders-toolbar-actions .btn{font-size:13px;min-height:42px}
+.form-group label,.field label{font-size:14px}
+input,select,textarea{font-size:15px}
+.modal-header h2{font-size:23px}
+@media(max-width:720px){
+  .topbar h1{font-size:22px}
+  .view>.section-toolbar h2,.view>.welcome-row h2{font-size:24px}
+  .panel-heading h3,.panel>h3,.settings-grid>.panel h3{font-size:16px}
+  .btn{font-size:14px;min-height:44px;padding:12px 15px}
+  .section-toolbar>.btn{font-size:14px}
+  .orders-toolbar-actions .btn{font-size:13px;min-height:44px;padding:11px 10px}
+  .modal-header h2{font-size:23px}
+  .mobile-nav-item{font-size:11px}
+}
