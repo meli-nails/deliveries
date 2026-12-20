@@ -197,7 +197,7 @@
     }).join(''):'<div class="empty-state">Todavía no hay pedidos registrados.</div>';
     $('#driverPreview').innerHTML=state.drivers.length?state.drivers.slice(0,5).map(driverLine).join(''):'<div class="empty-state">Agregá repartidores para empezar a organizar el equipo.</div>';
     const states=['received','preparing','ready','assigned','on_the_way','delivered','failed'];
-    $('#statusBreakdown').innerHTML=states.map(st=>{
+    if($('#statusBreakdown')) $('#statusBreakdown').innerHTML=states.map(st=>{
       const n=count(st),pct=state.orders.length?Math.round(n/state.orders.length*100):0;
       return '<div class="break-row"><span>'+statusLabels[st]+'</span><div class="break-track"><i style="width:'+pct+'%"></i></div><b>'+n+'</b></div>';
     }).join('');
