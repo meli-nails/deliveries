@@ -733,3 +733,165 @@ input,select,textarea{font-size:15px}
   .sidebar-bottom button{display:grid;place-items:center;flex:none;width:34px;height:34px}
   .sidebar-bottom button img{display:block;width:29px;height:29px;object-fit:contain}
 }
+
+
+/* Ajustes del inicio móvil basados en la referencia visual aprobada. */
+@media(max-width:720px){
+  :root{
+    --brand-navy:#061832;
+    --brand-blue:#0785e8;
+    --brand-blue-dark:#075aa5;
+  }
+  body{
+    background:
+      radial-gradient(ellipse at 100% 34%,rgba(0,112,242,.30),transparent 34%),
+      radial-gradient(ellipse at 0 82%,rgba(0,122,255,.34),transparent 31%),
+      linear-gradient(180deg,#04152f 0%,#062c59 67%,#061a35 100%);
+    color:#102746;
+  }
+  .main-content{
+    padding:0 12px calc(100px + env(safe-area-inset-bottom));
+  }
+  .topbar{
+    min-height:72px;
+    margin:0 -12px 13px;
+    padding:10px 17px;
+    gap:10px;
+    border:0;
+    border-radius:0 0 21px 21px;
+    background:
+      radial-gradient(ellipse at 72% -18%,rgba(22,103,213,.42),transparent 52%),
+      linear-gradient(112deg,#04132c 0%,#061b3d 100%);
+    box-shadow:0 9px 24px rgba(0,12,34,.38);
+  }
+  .topbar-left{gap:8px;min-width:0}
+  .desktop-heading{display:none}
+  .mobile-brand{display:flex;align-items:center;gap:7px;min-width:0}
+  .mobile-brand svg{
+    width:58px;height:42px;flex:none;
+    filter:drop-shadow(0 3px 6px rgba(0,0,0,.22));
+  }
+  .mobile-brand span{
+    display:flex;align-items:baseline;
+    font:800 27px/1 var(--display);
+    letter-spacing:-1.35px;
+  }
+  .mobile-brand span b{color:#fff;font-weight:800}
+  .mobile-brand span em{color:#75caff;font-style:normal;font-weight:800}
+  .topbar-right{display:flex;align-items:center;gap:12px;margin-left:auto}
+  .mobile-online{display:none!important}
+  .mobile-alerts{width:38px;height:40px;font-size:0}
+  .mobile-alerts img{
+    width:35px;height:35px;object-fit:contain;
+    filter:brightness(0) invert(1);
+  }
+  .mobile-alerts>i{top:0;right:-1px;min-width:17px;height:17px;font-size:9px}
+  .menu-toggle{
+    display:grid;width:39px;height:39px;place-items:center;
+    padding:5px;border:0;border-radius:11px;
+    background:transparent;color:#f4f8ff;
+  }
+  .menu-toggle svg{width:30px;height:30px;stroke-width:2.5}
+  .topbar-right .today-label,.topbar-right .user-chip,.topbar-right #newOrderButton{display:none}
+
+  .dashboard-stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;margin-bottom:12px;
+  }
+  .dashboard-stats .stat-card{
+    grid-template-columns:62px minmax(0,1fr);
+    align-items:center;gap:9px;
+    min-height:106px;padding:12px 10px;
+    border:1px solid #e6eef7;border-radius:19px;
+    background:linear-gradient(145deg,#fff 0%,#f8fbff 100%);
+    box-shadow:0 9px 23px rgba(0,15,39,.24),inset 0 1px 0 rgba(255,255,255,.95);
+  }
+  .dashboard-stats .stat-icon{
+    width:62px;height:62px;padding:0;border-radius:50%;
+    background:#deedff;box-shadow:0 0 0 5px rgba(21,130,224,.08);
+  }
+  .dashboard-stats .stat-icon .stat-art,
+  .dashboard-stats .stat-icon svg{
+    display:block;width:100%;height:100%;object-fit:contain;
+  }
+  .dashboard-stats .stat-top{
+    font-size:12px;line-height:1.25;font-weight:800;
+    color:#142d4d;
+  }
+  .dashboard-stats .stat-value{
+    margin:6px 0 3px;font-size:31px;line-height:1;
+    color:#0b2343;letter-spacing:-1.2px;
+  }
+  .dashboard-stats .stat-foot{font-size:10px;line-height:1.25;font-weight:700}
+  .dashboard-stats .stat-sparkline{right:7px;bottom:7px;width:38px;height:18px}
+  .dashboard-stats .metric-sky .stat-icon{background:#e8e0ff;box-shadow:0 0 0 5px rgba(117,77,226,.08)}
+  .dashboard-stats .metric-sky .stat-art{filter:hue-rotate(54deg) saturate(1.2)}
+  .dashboard-stats .metric-sky .stat-sparkline{color:#8054ec}
+  .dashboard-stats .metric-blue .stat-sparkline{color:#1686e8}
+  .dashboard-stats .metric-mint .stat-sparkline{color:#08b979}
+  .dashboard-stats .metric-teal .stat-sparkline{color:#04b8c5}
+
+  .dashboard-layout{grid-template-columns:minmax(0,1fr);gap:11px;margin-bottom:12px}
+  .dashboard-panel{
+    padding:14px;border:1px solid #e6eef7;border-radius:21px;
+    background:linear-gradient(145deg,#fff 0%,#fbfdff 100%);
+    box-shadow:0 10px 25px rgba(0,15,39,.24);
+  }
+  .dashboard-panel .panel-heading{gap:9px;margin-bottom:12px;padding-bottom:11px}
+  .dashboard-panel .panel-heading h3{font-size:15px;line-height:1.3}
+  .heading-icon{width:32px;height:32px;font-size:20px}
+  .heading-icon svg{width:19px;height:19px}
+  .dashboard-panel .inline-link{padding:8px 11px;font-size:9px;min-height:32px}
+  .dashboard-panel .mini-map{height:184px;border-radius:13px}
+  .dashboard-panel .map-legend{gap:18px;margin-top:10px;font-size:10px}
+  .dashboard-panel .legend-dot{width:8px;height:8px;margin-right:5px}
+
+  .recent-order{
+    grid-template-columns:52px minmax(0,1fr) auto auto;
+    gap:8px;padding:11px 0;
+  }
+  .recent-order .order-thumb{width:52px;height:52px;border-radius:12px}
+  .recent-order-info b{font-size:12px}
+  .recent-order-info small{font-size:9px;margin-top:4px}
+  .dashboard-panel .status-pill{padding:6px 8px;font-size:9px}
+  .recent-order .recent-price{font-size:11px}
+  .dashboard-extra-grid{display:none}
+
+  .mobile-bottom-nav{
+    left:0;right:0;bottom:0;
+    min-height:78px;
+    padding:11px 10px calc(9px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(7,29,65,.98) 0%,rgba(3,17,42,.99) 100%);
+    border:1px solid #164579;border-bottom:0;
+    border-radius:25px 25px 0 0;
+    box-shadow:0 -9px 28px rgba(0,13,37,.42),inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .mobile-nav-item{
+    gap:5px;padding:4px 2px 8px;
+    color:#b8c9df;font-size:11px;font-weight:700;
+  }
+  .mobile-nav-item svg{width:28px;height:28px;color:inherit}
+  .mobile-nav-item.active{color:#1695ff}
+  .mobile-nav-item.active:after{
+    left:14%;right:14%;bottom:0;height:4px;
+    background:#0b8cff;box-shadow:0 0 9px rgba(11,140,255,.35);
+  }
+}
+@media(max-width:390px){
+  .mobile-brand svg{width:53px;height:40px}
+  .mobile-brand span{font-size:25px}
+  .topbar-right{gap:8px}
+  .menu-toggle{width:36px;height:38px}
+  .dashboard-stats .stat-card{
+    grid-template-columns:55px minmax(0,1fr);
+    min-height:101px;padding:10px 8px;gap:8px;
+  }
+  .dashboard-stats .stat-icon{width:55px;height:55px}
+  .dashboard-stats .stat-top{font-size:11px}
+  .dashboard-stats .stat-value{font-size:29px}
+  .dashboard-stats .stat-foot{font-size:9px}
+  .recent-order{grid-template-columns:46px minmax(0,1fr) auto auto;gap:6px}
+  .recent-order .order-thumb{width:46px;height:46px}
+  .dashboard-panel .status-pill{padding:5px 6px;font-size:8px}
+  .recent-order .recent-price{font-size:10px}
+}
