@@ -1656,13 +1656,31 @@ input,select,textarea{font-size:15px}
 }
 
 
-/* Logo Delibery más grande en la navegación lateral. */
-.sidebar>.brand .delibery-logo{
-  width:218px;
-  max-height:61px;
+/* Logo Delibery ampliado de forma visible en la navegación lateral. */
+#appShell #sidebar > .brand{
+  min-height:76px !important;
+  padding:1px 8px 23px !important;
+  overflow:visible !important;
 }
-.sidebar>.brand{
-  min-height:61px;
+#appShell #sidebar > .brand .delibery-logo{
+  display:block !important;
+  flex:none !important;
+  width:260px !important;
+  max-width:none !important;
+  height:auto !important;
+  max-height:76px !important;
+  object-fit:contain !important;
+  object-position:left center !important;
+}
+@media(max-width:720px){
+  #appShell #sidebar > .brand{
+    min-height:61px !important;
+    padding:0 5px 14px !important;
+  }
+  #appShell #sidebar > .brand .delibery-logo{
+    width:185px !important;
+    max-height:54px !important;
+  }
 }
 
 
