@@ -1775,3 +1775,22 @@ input,select,textarea{font-size:15px}
   border-radius: 0;
   box-shadow: none;
 }
+
+
+/* Aumentar el tamaño de la imagen-botón "Ver mapa completo" sin añadirle otro fondo. */
+.dashboard-panel .image-link-map{
+  width:184px;
+  height:47px;
+}
+@media(max-width:720px){
+  .dashboard-panel .image-link-map{
+    width:154px;
+    height:41px;
+  }
+}
+@media(max-width:380px){
+  .dashboard-panel .image-link-map{
+    width:145px;
+    height:39px;
+  }
+}
