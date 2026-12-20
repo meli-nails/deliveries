@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="./styles.css?v=larger-headings-buttons-20261220">
+<link rel="stylesheet" href="./styles.css?v=dashboard-hero-removed-20261220">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="./supabase-config.js"></script>
@@ -105,48 +105,6 @@
     <div id="globalError" class="global-error hidden"></div>
 
     <section id="view-dashboard" class="view active">
-      <div class="dashboard-hero" aria-label="Resumen del delivery">
-        <div class="hero-copy">
-          <span class="hero-kicker">TU OPERACIÓN, EN MOVIMIENTO</span>
-          <h2>Así está tu<br><em>delivery hoy</em></h2>
-          <p><i></i> Información en tiempo real</p>
-        </div>
-        <div class="hero-visual" aria-hidden="true">
-          <svg viewBox="0 0 560 300">
-            <defs>
-              <linearGradient id="scooterBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ce7ff"/><stop offset=".45" stop-color="#168de3"/><stop offset="1" stop-color="#064b9d"/></linearGradient>
-              <linearGradient id="scooterBox" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3ebaff"/><stop offset="1" stop-color="#0873cc"/></linearGradient>
-              <linearGradient id="riderSuit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#263f68"/><stop offset="1" stop-color="#091b37"/></linearGradient>
-              <linearGradient id="helmet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d6f8ff"/><stop offset=".4" stop-color="#168de3"/><stop offset="1" stop-color="#064b9d"/></linearGradient>
-              <filter id="scooterShadow"><feGaussianBlur stdDeviation="9"/></filter>
-            </defs>
-            <ellipse cx="300" cy="265" rx="210" ry="17" fill="#020e25" opacity=".48" filter="url(#scooterShadow)"/>
-            <path d="M15 217h530M65 180h150M370 202h170" stroke="#8bdcff" stroke-width="3" opacity=".2" stroke-linecap="round"/>
-            <path d="M389 24c23-13 46-9 63 10M424 8l-2 20M452 15l-8 17" stroke="#65d6ff" stroke-width="5" fill="none" stroke-linecap="round"/>
-            <g transform="translate(28 6)">
-              <path d="M76 100l126-24 17 84-143 20z" fill="#08274c" opacity=".5"/>
-              <path d="M81 86l128-26 18 87-131 27z" fill="url(#scooterBox)" stroke="#8be2ff" stroke-width="4"/>
-              <path d="M81 86l18 15 128-25-18-16z" fill="#53c5ff"/>
-              <path d="M100 101l1 61M215 77l11 70" stroke="#0a5da9" stroke-width="4" opacity=".55"/>
-              <circle cx="170" cy="225" r="43" fill="#061326" stroke="#162f51" stroke-width="8"/><circle cx="170" cy="225" r="22" fill="#85dfff" stroke="#d9f8ff" stroke-width="7"/>
-              <circle cx="429" cy="225" r="43" fill="#061326" stroke="#162f51" stroke-width="8"/><circle cx="429" cy="225" r="22" fill="#85dfff" stroke="#d9f8ff" stroke-width="7"/>
-              <path d="M168 216c19-34 34-60 73-72l77 4 55 59-23 22h-72l-28-30-39 30h-42z" fill="url(#scooterBody)" stroke="#9ceaff" stroke-width="5" stroke-linejoin="round"/>
-              <path d="M296 147l51-9 47 28 29 46-17 9-56-42-31 9-28-19z" fill="#1178c9" stroke="#88e3ff" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M352 139l32-10 25 5 15 36-17 9-28-24-22 2z" fill="#0b2d56"/>
-              <path d="M382 133l18-42 8-2 11 12-11 47M379 99l25-8" fill="none" stroke="#9deaff" stroke-width="6" stroke-linecap="round"/>
-              <path d="M225 153l30-51 42 5 23 47-28 36-53-8z" fill="url(#riderSuit)" stroke="#4a79a7" stroke-width="4"/>
-              <path d="M248 112l-12 46 34 25 23-31-15-40z" fill="#18385e"/>
-              <path d="M275 140l52 14 47 39-10 12-58-25-43-15z" fill="#112a4b" stroke="#4d83af" stroke-width="4"/>
-              <path d="M347 191l37 20 13 9-6 9-27-8-29-19zM230 154l-45 42-25 17 7 10 39-8 50-38z" fill="#102744"/>
-              <path d="M271 98c-9-18-4-41 13-54 15-11 39-8 49 7 10 16 2 40-16 51-17 10-37 7-46-4z" fill="url(#helmet)" stroke="#c5f5ff" stroke-width="5"/>
-              <path d="M306 63c17-5 29 2 32 16l-23 10-22-7z" fill="#092f59"/><path d="M289 95l-3 12 20 8 14-14" fill="#d7f5ff"/>
-              <path d="M260 125l22 7-12 28-20-7z" fill="#f1a77d"/><path d="M262 125l-20 32M285 111l-8 15-13-4M318 115l15 24" stroke="#152e4e" stroke-width="8" fill="none" stroke-linecap="round"/>
-              <path d="M143 214h-21M440 215h18" stroke="#c5f5ff" stroke-width="5" stroke-linecap="round"/><path d="M390 178l14-3 11 15M180 183l-12 23M438 181l-8 24" stroke="#65caff" stroke-width="4" opacity=".75" fill="none"/>
-            </g>
-          </svg>
-        </div>
-      </div>
-
       <div id="dashboardStats" class="stats-grid dashboard-stats"></div>
 
       <div class="dashboard-layout">
