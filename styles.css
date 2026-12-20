@@ -1458,3 +1458,11 @@ input,select,textarea{font-size:15px}
   #authScreen>.auth-card{width:90vw!important;padding:16px 13px 14px!important}
   #authScreen .auth-intro h1{font-size:23px!important}
 }
+
+
+/* Remove decorative Unicode pictograms from the login interface. */
+#loginForm label:before,
+#loginForm .btn.wide:before{
+  content:none!important;
+  display:none!important;
+}
