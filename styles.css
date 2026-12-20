@@ -1727,3 +1727,21 @@ input,select,textarea{font-size:15px}
   object-fit:contain;
   background:transparent;
 }
+
+
+/* "Ver mapa completo" artwork already contains its own background. */
+.dashboard-panel .image-link-map{
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  border-radius:0;
+  overflow:visible;
+}
+.dashboard-panel .image-link-map img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:transparent;
+}
